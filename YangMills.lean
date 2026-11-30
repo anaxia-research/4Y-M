@@ -64,3 +64,4 @@ import YangMills.BaseBox
 import YangMills.Surgery
 import YangMills.Gluing
 import YangMills.FatWindow
+import YangMills.SeamPay
