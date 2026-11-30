@@ -2,7 +2,7 @@
 
 Lean 4 and Mathlib formalization for the paper
 
-**Proof of the SU(2) Yang–Mills Mass Gap Δ > 0 from the Orbit Bound**
+**Proof of the 4D Yang–Mills Mass Gap from a Finite-Volume Bound**
 
 ## Authors
 
@@ -70,7 +70,7 @@ doi:[10.20944/preprints202611.1282.v2](https://doi.org/10.20944/preprints202611.
 | Spectral criteria for a gap: exponential decay at one rate, or inverse moments, exclude (0, m); polynomial decay does not | limit steps and the Gamma integral proved (`TwoDoublings.lean`); the spectral-theorem step is in the paper |
 | Removing the vacuum: Y = F + d with 0 ≤ d ≤ K·2⁻ⁱ, K < 4.17·10⁻¹¹, and the variation inequalities, so (B) implies (A) | proved (`OrbitBound.lean`) |
 | The orbit bound (A) (Definition `ly:def:orbit`), the one hypothesis of the main corollary; the refinement bound (R) (Conjecture `ly:conj:R`) implies it | hypothesis |
-| The bound (P), equivalently the endpoint condition (E_D): the finite-volume mass gap uniformly in the lattice spacing | hypothesis |
+| The bound (P), equivalently the endpoint condition (E_D): the finite-volume mass gap uniformly in the lattice spacing. It is not a second hypothesis: the orbit bound (A) gives it on a box sixteen times larger (Theorem `ly:thm:orbit`) | proved from (A) (`OrbitBound.lean`) |
 
 [![Lean](https://github.com/anaxia-research/4Y-M/actions/workflows/lean.yml/badge.svg)](https://github.com/anaxia-research/4Y-M/actions/workflows/lean.yml)
 
