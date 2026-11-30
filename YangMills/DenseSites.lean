@@ -14,6 +14,9 @@ the boundary of a unit `3`-cube.
   `6` plaquettes, the `24` diagonal sites share `1`.
 * `triangle_partitions` (Lemma `ly:lem:dense`(ii)): the `24` pairs of signed unit vectors on
   different axes have exactly `8` partitions into triangles.
+* `partial_star_min`, `near_dense_supports`, `seven_cubes` (Lemma `ly:lem:neardense`): with
+  `m = 23, 22, 21` star plaquettes the bound `2m + s/2` is at least `47, 45, 42`; the `64` minimal
+  supports with `21` star plaquettes; `64 c_□⁷ < 1.5·10⁻²⁹`.
 * `seam_matchings` (Lemma `ly:lem:threecubes`): the six signed directions orthogonal to a link
   have exactly `8` perfect matchings with no opposite pair.
 * `cbox_lt`, `minimal_dense`, `three_cubes` (Lemmas `ly:lem:dense`(iii), `ly:lem:threecubes`):
@@ -88,6 +91,28 @@ theorem triangles_card : triangles.length = 32 := by decide +kernel
 
 theorem triangle_partitions : partitions 8 (2 ^ 24 - 1) = 8 := by decide +kernel
 
+/-! ## Partial stars -/
+
+/-- Twice `2m + s/2` for the star with the pairs `miss` removed: `4m + s`. -/
+def partialVal (miss : List (ℕ × ℕ)) : ℕ :=
+  let deg := fun v => 6 - (miss.filter fun p => p.1 = v ∨ p.2 = v).length
+  4 * (24 - miss.length) + ((List.range 8).filter fun v => deg v % 2 = 1).length
+
+/-- Lemma `ly:lem:neardense`(i): with one, two or three pairs missing, `2m + s/2` is at least
+`47`, `45` and `42`, and these values occur. -/
+theorem partial_star_min :
+    ((pairs.sublistsLen 1).all fun l => 94 ≤ partialVal l) ∧
+    ((pairs.sublistsLen 2).all fun l => 90 ≤ partialVal l) ∧
+    ((pairs.sublistsLen 3).all fun l => 84 ≤ partialVal l) ∧
+    partialVal [(0, 2)] = 94 ∧ partialVal [(0, 2), (0, 4)] = 90 ∧
+    partialVal [(0, 2), (0, 4), (2, 4)] = 84 := by
+  set_option maxRecDepth 100000 in decide +kernel
+
+/-- Lemma `ly:lem:neardense`(ii): removing one triangle from a full partition, the remaining `21`
+pairs have `64` partitions into triangles in all. -/
+theorem near_dense_supports :
+    (triangles.map fun t => partitions 8 (2 ^ 24 - 1 - t)).sum = 64 := by decide +kernel
+
 /-! ## Three cubes on one link -/
 
 /-- Perfect matchings of the six transverse directions `0, …, 5` (opposite: `2k, 2k+1`) with no
@@ -113,6 +138,8 @@ theorem cbox_lt : Zn 6 < 41788 / 1000000000 := by decide +kernel
 theorem minimal_dense : 8 * Zn 6 ^ 8 < 75 / 10 ^ 36 := by decide +kernel
 
 theorem three_cubes : 8 * Zn 6 ^ 3 < 59 / 10 ^ 14 := by decide +kernel
+
+theorem seven_cubes : 64 * Zn 6 ^ 7 < 15 / 10 ^ 30 := by decide +kernel
 
 /-- The rational upper bound for `a_{1/2}(0.600203)`. -/
 def thi : ℚ := 73923993645551 / 500000000000000
