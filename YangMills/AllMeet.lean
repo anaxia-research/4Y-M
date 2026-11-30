@@ -244,7 +244,8 @@ theorem allmeet_strip :
 
 /-! ### Doubled surfaces -/
 
-/-- Lemma `app:surg:lem:doubled` for the unit cube without folds: `(2/3)^12 (3^8 + 1 - 2^5 4^2)`. -/
+/-- Lemma `app:surg:lem:doubled` for the unit cube (admissible pairings, no folds):
+`(2/3)^12 (3^8 + 1 - 2^5 4^2)`. -/
 theorem doubled_cube_nofold :
     (2 / 3 : ℚ) ^ 12 * (3 ^ 8 + 1 - 2 ^ 5 * 4 ^ 2) = 24780800 / 531441 := by norm_num
 
@@ -256,15 +257,16 @@ theorem even_weight_eight :
 /-- `h(2) = 9b/(48u) < 0.7613`. -/
 theorem h_two : 9 * bW / (48 * uL) < 7613 / 10000 := by norm_num [bW, uL]
 
-def yD : ℚ := 4 * (7613 / 10000) * tB ^ 2 * Psi ^ 2
+/-- `y = (16/9) h(2) t² Ψ²`: the `2^{2n}` admissible pairings, each with `c(2)^{2n} ρ(2)^n`. -/
+def yD : ℚ := 16 / 9 * (7613 / 10000) * tB ^ 2 * Psi ^ 2
 
 /-- Proposition `app:surg:prop:doubled`, with `h(2) ≤ 0.7613` and `ϱ^2024 ≤ ϱ^244`. -/
 theorem doubled_bound : mu * yD < 1 ∧
     exactG yD + 12 * kappa * ((mu * yD) ^ 24 / (1 - (mu * yD) ^ 2) + (mu * yD) ^ 244 / (1 - mu * yD))
-      < 72 / 10 ^ 7 := by
+      < 56 / 10 ^ 9 := by
   constructor <;> decide +kernel
 
 /-- What is left: `6.59·10⁻³` less the doubled surfaces. -/
-theorem left_after_doubled : (659 : ℚ) / 10 ^ 5 - 72 / 10 ^ 7 > 658 / 10 ^ 5 := by norm_num
+theorem left_after_doubled : (659 : ℚ) / 10 ^ 5 - 56 / 10 ^ 9 > 6589 / 10 ^ 6 := by norm_num
 
 end YangMills.AllMeet
