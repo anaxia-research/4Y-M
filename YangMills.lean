@@ -57,3 +57,4 @@ import YangMills.StarTower
 import YangMills.QuasiHeatFlow
 import YangMills.FirstStepWide
 import YangMills.SurfaceGrowth
+import YangMills.DenseSites

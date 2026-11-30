@@ -1,4 +1,4 @@
-2001 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+2026 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'YangMills.nogo_no_gapped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.limit_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.holleyStroock_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -218,3 +218,19 @@
 'YangMills.SurfaceGrowth.surface_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.SurfaceGrowth.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.SurfaceGrowth.x2024' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DenseSites.star_card' does not depend on any axioms
+'YangMills.DenseSites.star_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DenseSites.pairs_card' does not depend on any axioms
+'YangMills.DenseSites.triangles_card' depends on axioms: [propext]
+'YangMills.DenseSites.triangle_partitions' depends on axioms: [propext]
+'YangMills.DenseSites.seam_matchings' does not depend on any axioms
+'YangMills.DenseSites.seam_inclusion_exclusion' depends on axioms: [propext]
+'YangMills.DenseSites.cbox_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DenseSites.minimal_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DenseSites.three_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DenseSites.thi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DenseSites.core_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DenseSites.core_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DenseSites.core_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DenseSites.x4048' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.DenseSites.second_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
