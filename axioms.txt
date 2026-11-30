@@ -1,4 +1,4 @@
-1837 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+1916 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'YangMills.nogo_no_gapped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.limit_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.holleyStroock_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -160,3 +160,12 @@
 'YangMills.TwoDoublings.vanish_of_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.TwoDoublings.vanish_of_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.TwoDoublings.gamma_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FractionalSteps.logsum_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FractionalSteps.elongation_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FractionalSteps.side_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FractionalSteps.compose_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FractionalSteps.frac_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FractionalSteps.frac_step_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FractionalSteps.chain_two_thousandths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FractionalSteps.orbit_datum_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FractionalSteps.constant_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -198,3 +198,12 @@ elab "#audit_yang_mills" : command => do
 #print axioms YangMills.TwoDoublings.vanish_of_exp
 #print axioms YangMills.TwoDoublings.vanish_of_geom
 #print axioms YangMills.TwoDoublings.gamma_moment
+#print axioms YangMills.FractionalSteps.logsum_convex
+#print axioms YangMills.FractionalSteps.elongation_convex
+#print axioms YangMills.FractionalSteps.side_factor
+#print axioms YangMills.FractionalSteps.compose_three
+#print axioms YangMills.FractionalSteps.frac_step
+#print axioms YangMills.FractionalSteps.frac_step_nat
+#print axioms YangMills.FractionalSteps.chain_two_thousandths
+#print axioms YangMills.FractionalSteps.orbit_datum_frac
+#print axioms YangMills.FractionalSteps.constant_ratio
