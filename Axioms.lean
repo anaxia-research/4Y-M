@@ -292,3 +292,12 @@ elab "#audit_yang_mills" : command => do
 #print axioms YangMills.StepEnergy.factor_crossover
 #print axioms YangMills.StepEnergy.exp_sub_one_le
 #print axioms YangMills.StepEnergy.doubling_ratio
+#print axioms YangMills.BaseBox.base_box
+#print axioms YangMills.BaseBox.step_box
+#print axioms YangMills.BaseBox.four_dvd
+#print axioms YangMills.BaseBox.tau_scale
+#print axioms YangMills.BaseBox.one_step
+#print axioms YangMills.BaseBox.one_step_log
+#print axioms YangMills.BaseBox.base_rung
+#print axioms YangMills.BaseBox.rise_small
+#print axioms YangMills.BaseBox.gap_k9
