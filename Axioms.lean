@@ -261,11 +261,14 @@ elab "#audit_yang_mills" : command => do
 #print axioms YangMills.DenseSites.pairs_card
 #print axioms YangMills.DenseSites.triangles_card
 #print axioms YangMills.DenseSites.triangle_partitions
+#print axioms YangMills.DenseSites.partial_star_min
+#print axioms YangMills.DenseSites.near_dense_supports
 #print axioms YangMills.DenseSites.seam_matchings
 #print axioms YangMills.DenseSites.seam_inclusion_exclusion
 #print axioms YangMills.DenseSites.cbox_lt
 #print axioms YangMills.DenseSites.minimal_dense
 #print axioms YangMills.DenseSites.three_cubes
+#print axioms YangMills.DenseSites.seven_cubes
 #print axioms YangMills.DenseSites.thi_eq
 #print axioms YangMills.DenseSites.core_ratio
 #print axioms YangMills.DenseSites.core_bound
