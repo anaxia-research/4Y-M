@@ -63,3 +63,4 @@ import YangMills.StepEnergy
 import YangMills.BaseBox
 import YangMills.Surgery
 import YangMills.Gluing
+import YangMills.FatWindow
