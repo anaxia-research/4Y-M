@@ -65,3 +65,4 @@ import YangMills.Surgery
 import YangMills.Gluing
 import YangMills.FatWindow
 import YangMills.SeamPay
+import YangMills.ThreeSheets
