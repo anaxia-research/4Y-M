@@ -60,3 +60,4 @@ import YangMills.SurfaceGrowth
 import YangMills.DenseSites
 import YangMills.CubeContinuations
 import YangMills.StepEnergy
+import YangMills.BaseBox

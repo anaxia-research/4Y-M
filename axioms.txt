@@ -1,4 +1,4 @@
-2058 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+2068 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'YangMills.nogo_no_gapped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.limit_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.holleyStroock_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -254,3 +254,12 @@
 'YangMills.StepEnergy.factor_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.StepEnergy.exp_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.StepEnergy.doubling_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.BaseBox.base_box' depends on axioms: [propext, Quot.sound]
+'YangMills.BaseBox.step_box' depends on axioms: [propext]
+'YangMills.BaseBox.four_dvd' depends on axioms: [propext]
+'YangMills.BaseBox.tau_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.BaseBox.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.BaseBox.one_step_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.BaseBox.base_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.BaseBox.rise_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.BaseBox.gap_k9' depends on axioms: [propext, Classical.choice, Quot.sound]
