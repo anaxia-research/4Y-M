@@ -1,4 +1,4 @@
-2032 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+2049 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'YangMills.nogo_no_gapped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.limit_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.holleyStroock_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -237,3 +237,11 @@
 'YangMills.DenseSites.core_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.DenseSites.x4048' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.DenseSites.second_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeContinuations.cubes_through_plaquette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeContinuations.tree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeContinuations.fixed1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeContinuations.fixed2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeContinuations.family1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeContinuations.cbox2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeContinuations.family2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CubeContinuations.patch_norm_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
