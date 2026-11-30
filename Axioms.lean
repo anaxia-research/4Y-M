@@ -283,3 +283,10 @@ elab "#audit_yang_mills" : command => do
 #print axioms YangMills.CubeContinuations.cbox2
 #print axioms YangMills.CubeContinuations.family2
 #print axioms YangMills.CubeContinuations.patch_norm_sum
+#print axioms YangMills.StepEnergy.mul_exp_neg_le
+#print axioms YangMills.StepEnergy.weight_le
+#print axioms YangMills.StepEnergy.mouth_bound
+#print axioms YangMills.StepEnergy.width_avg
+#print axioms YangMills.StepEnergy.width_bound
+#print axioms YangMills.StepEnergy.factor_one_loop
+#print axioms YangMills.StepEnergy.factor_crossover
