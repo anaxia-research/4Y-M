@@ -1,5 +1,5 @@
-1945 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
-1945 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+1983 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+1983 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'YangMills.nogo_no_gapped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.limit_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.holleyStroock_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -191,3 +191,23 @@
 'YangMills.StarTower.le_of_log_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.StarTower.first_step_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.StarTower.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuasiHeatFlow.char_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuasiHeatFlow.clebsch_gordan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuasiHeatFlow.clebsch_gordan_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuasiHeatFlow.quasi_heat_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuasiHeatFlow.leak_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuasiHeatFlow.leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuasiHeatFlow.dim_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuasiHeatFlow.dim_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuasiHeatFlow.mult_succ_zero' does not depend on any axioms
+'YangMills.QuasiHeatFlow.mult_succ_succ' does not depend on any axioms
+'YangMills.QuasiHeatFlow.mult_eq_zero' depends on axioms: [propext, Quot.sound]
+'YangMills.QuasiHeatFlow.mult_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuasiHeatFlow.tensor_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuasiHeatFlow.riccati_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuasiHeatFlow.riccati_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuasiHeatFlow.heat_damps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.QuasiHeatFlow.reverse_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FirstStepWide.wide_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FirstStepWide.wide_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.FirstStepWide.wide_step' depends on axioms: [propext, Classical.choice, Quot.sound]
