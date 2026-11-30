@@ -320,4 +320,12 @@ elab "#audit_yang_mills" : command => do
 #print axioms YangMills.Surgery.emb_part
 #print axioms YangMills.Surgery.fixed_point
 #print axioms YangMills.Surgery.cluster_part
+#print axioms YangMills.Surgery.cycle_half
+#print axioms YangMills.Surgery.u_lo
+#print axioms YangMills.Surgery.theta_two
+#print axioms YangMills.Surgery.theta_bounds
+#print axioms YangMills.Surgery.join_quarter
+#print axioms YangMills.Surgery.rhoS_le
+#print axioms YangMills.Surgery.sheet_fixed_point
+#print axioms YangMills.Surgery.sheet_part
 #print axioms YangMills.Surgery.strip_budget

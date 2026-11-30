@@ -1,4 +1,4 @@
-2095 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+2116 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'YangMills.nogo_no_gapped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.limit_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.holleyStroock_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -282,4 +282,12 @@
 'YangMills.Surgery.emb_part' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.Surgery.fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.Surgery.cluster_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Surgery.cycle_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Surgery.u_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Surgery.theta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Surgery.theta_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Surgery.join_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Surgery.rhoS_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Surgery.sheet_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Surgery.sheet_part' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.Surgery.strip_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

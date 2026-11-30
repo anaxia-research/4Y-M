@@ -23,7 +23,13 @@ checks the exact arithmetic of the appendix.
 * `rho_le`, `emb_part`, `fixed_point`, `cluster_part` (Lemma `app:surg:lem:emb`, Proposition
   `app:surg:prop:cluster`) : the series `G` is below `1.297·10⁻³` at `0`, `G(7/5000) ≤ 7/5000`,
   and the clusters are below `1.9·10⁻⁵`.
-* `strip_budget` (Theorem `app:surg:thm:strip`) : `1.297·10⁻³ + 2·10⁻⁵ + 0.0136 < 3/200`.
+* `cycle_half`, `u_lo`, `theta_two`, `theta_bounds` (Lemma `app:surg:lem:sheet`) : the cycle
+  polynomial at `1/2`, `u ≥ 0.14784`, `θ_2 = b/(6u) < 0.677`, `θ_{k+1}/θ_k < 0.903`.
+* `join_quarter`, `rhoS_le`, `sheet_fixed_point`, `sheet_part` (Theorem
+  `app:surg:thm:monodromy`, Proposition `app:surg:prop:sheets`) : `1/4` per join of unfolded
+  pieces, `G_3(9/20000)/3 ≤ 9/20000`, and the clusters of sheets below `1.5·10⁻⁶`.
+* `strip_budget` (Theorem `app:surg:thm:strip`) :
+  `1.297·10⁻³ + 1.9·10⁻⁵ + 1.5·10⁻⁶ + 0.0136 < 3/200`.
 -/
 
 namespace YangMills.Surgery
@@ -160,8 +166,64 @@ theorem cluster_part :
       < 19 / 1000000 := by
   decide +kernel
 
+/-- Lemma `app:surg:lem:sheet`: `Σ_{μ ∈ S_k} 2^{k - cyc μ} = 1·3···(2k-1)`, from the cycle
+polynomial `x(x+1)···(x+k-1)` at `x = 1/2`. -/
+theorem cycle_half (k : ℕ) :
+    (∏ j ∈ Finset.range k, ((1 : ℚ) / 2 + j)) * 2 ^ k = ∏ j ∈ Finset.range k, (2 * (j : ℚ) + 1) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Finset.prod_range_succ, Finset.prod_range_succ, pow_succ, ← ih]
+    ring
+
+def bW : ℚ := 600203 / 1000000
+
+/-- Partial sums of the series of `I_2(b)` (from below) and of `I_1(b)` (from above, with a
+geometric tail), `b = 0.600203`. -/
+def I2lo : ℚ := ((List.range 10).map fun k =>
+  (bW / 2) ^ (2 * k + 2) / ((k.factorial : ℚ) * (k + 2).factorial)).sum
+def I1hi : ℚ := ((List.range 10).map fun k =>
+  (bW / 2) ^ (2 * k + 1) / ((k.factorial : ℚ) * (k + 1).factorial)).sum
+  + (bW / 2) ^ 21 / ((Nat.factorial 10 : ℚ) * Nat.factorial 11) / (1 - (bW / 2) ^ 2 / (11 * 12))
+
+/-- `u = a_{1/2}(b) = I_2(b)/I_1(b) ≥ 0.14784`. -/
+theorem u_lo : (14784 : ℚ) / 100000 ≤ I2lo / I1hi := by decide +kernel
+
+def uL : ℚ := 14784 / 100000
+
+/-- `h(2) = 9b/(48u)` and `θ_2 = 2 h(2) (4/9) = b/(6u)`. -/
+theorem theta_two (u : ℚ) (hu : u ≠ 0) : 2 * (9 * bW / (48 * u)) * (4 / 9) = bW / (6 * u) := by
+  field_simp; ring
+
+/-- Proposition `app:surg:prop:sheets`: `θ_2 < 0.677` and `θ_{k+1}/θ_k ≤ 2b/(9u) < 0.903`. -/
+theorem theta_bounds : bW / (6 * uL) < 677 / 1000 ∧ 2 * bW / (9 * uL) < 903 / 1000 := by
+  norm_num [bW, uL]
+
+/-- A monodromy joining two unfolded pieces lowers `χ` by `2`: the factor `1/4`. -/
+theorem join_quarter : (2 : ℚ) ^ (-(2 : ℤ)) = 1 / 4 := by norm_num
+
+def xS (W : ℚ) : ℚ := tB * Psi ^ 2 / (1 - W / 4)
+
+def G3 (W : ℚ) : ℚ :=
+  exactG (xS W) + 12 * kappa * ((mu * xS W) ^ 24 / (1 - (mu * xS W) ^ 2) + far)
+
+def W0 : ℚ := 9 / 20000
+
+theorem rhoS_le : mu * xS W0 ≤ 2 / 3 := by decide +kernel
+
+/-- Proposition `app:surg:prop:sheets`: the fixed point `G_3(W_0)/3 ≤ W_0`. -/
+theorem sheet_fixed_point : G3 W0 / 3 ≤ W0 := by decide +kernel
+
+/-- Proposition `app:surg:prop:sheets`: the clusters of sheets weigh below `1.5·10⁻⁶`. -/
+theorem sheet_part :
+    677 / 1000 * (exactG (xS W0) - exactG (xS 0) +
+      12 * kappa * ((mu * xS W0) ^ 24 / (1 - (mu * xS W0) ^ 2)
+        - (mu * xS 0) ^ 24 / (1 - (mu * xS 0) ^ 2) + far)) < 15 / 10000000 := by
+  decide +kernel
+
 /-- Theorem `app:surg:thm:strip`: the budget `α/2`. -/
-theorem strip_budget : (1297 : ℚ) / 1000000 + 2 / 100000 + 136 / 10000 < 3 / 200 := by
+theorem strip_budget :
+    (1297 : ℚ) / 1000000 + 19 / 1000000 + 15 / 10000000 + 136 / 10000 < 3 / 200 := by
   norm_num
 
 end YangMills.Surgery
