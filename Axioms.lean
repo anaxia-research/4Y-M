@@ -248,3 +248,11 @@ elab "#audit_yang_mills" : command => do
 #print axioms YangMills.FirstStepWide.wide_row
 #print axioms YangMills.FirstStepWide.wide_scale
 #print axioms YangMills.FirstStepWide.wide_step
+#print axioms YangMills.SurfaceGrowth.vertex_ineq
+#print axioms YangMills.SurfaceGrowth.root_value
+#print axioms YangMills.SurfaceGrowth.kappa_mu
+#print axioms YangMills.SurfaceGrowth.count_of_weight
+#print axioms YangMills.SurfaceGrowth.exp_alpha_d_le
+#print axioms YangMills.SurfaceGrowth.surface_sum
+#print axioms YangMills.SurfaceGrowth.budget
+#print axioms YangMills.SurfaceGrowth.x2024

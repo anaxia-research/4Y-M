@@ -1,5 +1,4 @@
-1983 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
-1983 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+2001 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'YangMills.nogo_no_gapped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.limit_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.holleyStroock_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -211,3 +210,11 @@
 'YangMills.FirstStepWide.wide_row' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.FirstStepWide.wide_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.FirstStepWide.wide_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SurfaceGrowth.vertex_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SurfaceGrowth.root_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SurfaceGrowth.kappa_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SurfaceGrowth.count_of_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SurfaceGrowth.exp_alpha_d_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SurfaceGrowth.surface_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SurfaceGrowth.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.SurfaceGrowth.x2024' depends on axioms: [propext, Classical.choice, Quot.sound]
