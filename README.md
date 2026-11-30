@@ -50,7 +50,7 @@ doi:[10.20944/preprints202611.1282.v2](https://doi.org/10.20944/preprints202611.
 | A fixed box at large coupling: X(2024; 10²⁰) > 0.69, so the absolute bound fails at every fixed step | proved (`OrbitBound.lean`) |
 | The orbit bound (A) gives (P) on a box sixteen times larger, hence the gap; (R) implies (A) | proved (`OrbitBound.lean`) |
 | Two doublings suffice: (A) gives the one-cube datum at four times the box, so Δ = log(63/32)/(4τ) | proved (`TwoDoublings.lean`) |
-| Six doublings: a total rise of at most 2·10⁻⁴ along each orbit already gives the one-cube datum, so the orbit constant 1.664·10⁻⁴ can be relaxed to 2·10⁻⁴, with Δ = log(63/32)/(64τ); chain 2336 → 2304 → 2240 → 2116 → 1885 → 1492 → 930 (units 10⁻⁷) | proved (`OrbitBoundSix.lean`) |
+| Fractional steps: the dual free energy is convex (Hölder), so the elongation factor is (m−T)/(m₀−T), 3 instead of 4 for a doubling, and the box may grow by any rational factor k ≥ 1 per step; a total rise of at most 2·10⁻³ along each orbit, twelve times the constant of (A), gives the one-cube datum at 31 times the box, with Δ = log(63/32)/(31τ); chain 20336 → 19926 → … → 5582 → 3501 → 911 (units 10⁻⁷) on the grid S/4 | proved (`FractionalSteps.lean`); the trace-class form of the convexity and the limit in the exchange identity are in the paper |
 | Further certified tails of (R): rows (J, B) = (11, 0.360905), (12, 0.36091), (13, 0.360915), (16, 0.36092), in the same exact integer arithmetic | proved (`OrbitBoundSix.lean`) |
 | Averaged sources: with the source of one star averaged over the star law, the star condition and the lattice gap (at least 6·10⁻⁹) extend from β_W < 0.36092 to β_W ≤ 0.3612 | arithmetic proved (`AveragedSource.lean`); the analytic inputs (harmonic-extension bound, zonal-gain enclosure) are proved in the paper, not in Lean |
 | Certified tails of (R) past β⋆ from the averaged contraction λ' = tλ(B): rows (J, B) = (7, 0.361), (8, 0.3611), (9, 0.36115), (10, 0.36118), (12, 0.3612) | arithmetic proved (`AveragedTails.lean`); the averaging factor's analytic inputs are proved in the paper, not in Lean |
@@ -69,7 +69,7 @@ doi:[10.20944/preprints202611.1282.v2](https://doi.org/10.20944/preprints202611.
 | A lattice gap beyond one third: for 1/3 < b ≤ 0.3449 every cube of side L ≥ 4048 has gap at least log(63/32)/2024, uniformly in L | proved (`TwoDoublings.lean`, with `OrbitBound.lean`) |
 | Spectral criteria for a gap: exponential decay at one rate, or inverse moments, exclude (0, m); polynomial decay does not | limit steps and the Gamma integral proved (`TwoDoublings.lean`); the spectral-theorem step is in the paper |
 | Removing the vacuum: Y = F + d with 0 ≤ d ≤ K·2⁻ⁱ, K < 4.17·10⁻¹¹, and the variation inequalities, so (B) implies (A) | proved (`OrbitBound.lean`) |
-| The orbit bound (A) (Definition `ly:def:orbit`), the one hypothesis of the main corollary; the refinement bound (R) (Conjecture `ly:conj:R`) implies it | hypothesis |
+| The orbit bound (A) (Definition `ly:def:orbit`), the one hypothesis of the main corollary; the refinement bound (R) (Conjecture `ly:conj:R`) implies it; with its constant raised from 1.664·10⁻⁴ to 2·10⁻³ it still gives the gap (`FractionalSteps.lean`) | hypothesis |
 | The bound (P), equivalently the endpoint condition (E_D): the finite-volume mass gap uniformly in the lattice spacing. It is not a second hypothesis: the orbit bound (A) gives it on a box sixteen times larger (Theorem `ly:thm:orbit`) | proved from (A) (`OrbitBound.lean`) |
 
 [![Lean](https://github.com/anaxia-research/4Y-M/actions/workflows/lean.yml/badge.svg)](https://github.com/anaxia-research/4Y-M/actions/workflows/lean.yml)
@@ -89,11 +89,11 @@ constant and threshold of the main theorems is proved here from its definition.
 
 | | |
 |---|---|
-| Modules | 62 |
-| Theorems and lemmas | 1025 |
-| Definitions | 136 |
-| Lines | about 10,500 |
-| Theorems audited | 1,837 (all declarations in the `YangMills` namespace, including auxiliary ones) |
+| Modules | 63 |
+| Theorems and lemmas | 1034 |
+| Definitions | 137 |
+| Lines | about 13,800 |
+| Theorems audited | 1,916 (all declarations in the `YangMills` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.33.0, Mathlib `v4.33.0` |
 
@@ -174,6 +174,7 @@ Each row names a statement and the Lean theorems that prove it.
 | Certified ranges and the orbit bound | `YangMills.OrbitBound.powLB_le`, `YangMills.OrbitBound.pow_gt_of_cert`, `YangMills.OrbitBound.row0`, `YangMills.OrbitBound.row1`, `YangMills.OrbitBound.row2`, `YangMills.OrbitBound.row3`, `YangMills.OrbitBound.row4`, `YangMills.OrbitBound.row5`, `YangMills.OrbitBound.row7`, `YangMills.OrbitBound.row10`, `YangMills.OrbitBound.doubling_ratio`, `YangMills.OrbitBound.ratio_lt_half`, `YangMills.OrbitBound.tails_of_start`, `YangMills.OrbitBound.refine_of_tail`, `YangMills.OrbitBound.log_witness`, `YangMills.OrbitBound.fixedbox_witness`, `YangMills.OrbitBound.telescope_pos`, `YangMills.OrbitBound.exp_sub_one_le`, `YangMills.OrbitBound.doubling_step`, `YangMills.OrbitBound.four_doublings`, `YangMills.OrbitBound.orbit_pressure`, `YangMills.OrbitBound.orbit_of_refine`, `YangMills.OrbitBound.rung_step_le`, `YangMills.OrbitBound.remainder_le`, `YangMills.OrbitBound.K_lt`, `YangMills.OrbitBound.vplus_le` | Binary powering on the grid 2⁻⁹⁶ℤ with downward rounding bounds q^r from below, and `decide` checks q^r > 256 and q^r > P for each row; H(2s) = 128 q^{−s/2} H(s) halves the star bound along doublings; 1 − r₁ ≤ 64T²ε gives log(1 + r₁^T) > 0.69; telescoping and four doublings 200 → 169 → 120 → 60 → 15 (units 10⁻⁶) give X ≤ 1.5·10⁻⁵ < 1/28684; rises of (R) sum to less than 1.664·10⁻⁴; couplings on an orbit step by less than 1; d ≤ K·2⁻ⁱ and V₊(Y) ≤ V₊(F) + Σd. |
 | Two doublings, the lattice gap beyond one third, spectral criteria | `YangMills.TwoDoublings.two_doublings`, `YangMills.TwoDoublings.datum_at_four`, `YangMills.TwoDoublings.top_value`, `YangMills.TwoDoublings.constant_improves`, `YangMills.TwoDoublings.tail_below_threshold`, `YangMills.TwoDoublings.vanish_of_exp`, `YangMills.TwoDoublings.vanish_of_geom`, `YangMills.TwoDoublings.gamma_moment` | 200 → 169 → 120 (units 10⁻⁶) in two doublings and ψ ≤ 2X < 240·10⁻⁶ < 1/4097; 3.36·10⁻⁵ + 1.664·10⁻⁴ = 2·10⁻⁴; log(63/32)/(16τ) < log(63/32)/(4τ); 10⁻⁷ < 1/8192; x ≤ C e^{−(m−a)t} for all t and x ≤ A r^k for all k force x = 0; ∫₀^∞ t^{k−1}e^{−tE} dt = (k−1)! E^{−k}. |
 | Six doublings and further certified tails | `YangMills.OrbitBoundSix.row11`, `YangMills.OrbitBoundSix.row12`, `YangMills.OrbitBoundSix.row13`, `YangMills.OrbitBoundSix.row16`, `YangMills.OrbitBoundSix.six_doublings`, `YangMills.OrbitBoundSix.orbit_datum_six`, `YangMills.OrbitBoundSix.no_contraction` | The rows reuse the binary powering of `OrbitBound` on the grid 2⁻⁹⁶ℤ; six applications of g(x) = (64x/(1−64x))² take 2336 to 930 (units 10⁻⁷), below the datum threshold, and `no_contraction` shows the map no longer contracts at 2370·10⁻⁷. |
+| Convex elongation, fractional steps, the orbit constant 2·10⁻³ | `YangMills.FractionalSteps.logsum_convex`, `YangMills.FractionalSteps.elongation_convex`, `YangMills.FractionalSteps.side_factor`, `YangMills.FractionalSteps.compose_three`, `YangMills.FractionalSteps.frac_step`, `YangMills.FractionalSteps.frac_step_nat`, `YangMills.FractionalSteps.chain_two_thousandths`, `YangMills.FractionalSteps.orbit_datum_frac`, `YangMills.FractionalSteps.constant_ratio` | (∑ r^b)^(c−a) ≤ (∑ r^a)^(c−b)(∑ r^c)^(b−a) by Hölder; L(m) ≤ (m−T)/(m₀−T)·L(m₀) from the exchange identity; each of the 22 steps is the integer inequality (w³n)^b (10⁷)^a ≤ n′^a (a³10⁷ − w³n)^b checked by `decide +kernel`; ψ ≤ 2X ≤ 1822·10⁻⁷ < 1/4097. |
 | Averaged sources past the star threshold | `YangMills.AveragedSource.m_closed`, `YangMills.AveragedSource.m_antitone`, `YangMills.AveragedSource.m_at_K0`, `YangMills.AveragedSource.avg_threshold`, `YangMills.AveragedSource.lam_mono`, `YangMills.AveragedSource.avg_gap` | The zonal variance bound m(s) = (7 − s)/(1 + s)² is antitone on [3, 15]; with θ₁ = 1 − 4e₀β²m and e₀ = 0.0193, θ₁λ(0.3612) ≤ 1 − 6·10⁻⁵, and the gap exceeds 6·10⁻⁹. |
 | Certified tails past the star threshold | `YangMills.AveragedTails.avgrow7`, `YangMills.AveragedTails.avgrow8`, `YangMills.AveragedTails.avgrow9`, `YangMills.AveragedTails.avgrow10`, `YangMills.AveragedTails.avgrow12` | The binary powering of `OrbitBound` with q = (1 − 1/r)/λ' and λ' = tλ(B), t = 1 − 4e₀B²(7 − s)/(1 + s)² for a rational s ≥ √(36B² + 9); `decide` checks q^r > 256 and q^r > P for each row. |
 | Combined flow and five neighbours | `YangMills.CombinedFlow.combrow0`, `YangMills.CombinedFlow.combrow1`, `YangMills.CombinedFlow.combrow2`, `YangMills.CombinedFlow.combrow3`, `YangMills.CombinedFlow.combrow4`, `YangMills.CombinedFlow.combrow5`, `YangMills.CombinedFlow.combrow6`, `YangMills.CombinedFlow.combrow7`, `YangMills.CombinedFlow.combrow8`, `YangMills.CombinedFlow.combrow9`, `YangMills.CombinedFlow.ex_closed`, `YangMills.CombinedFlow.ex_at_K1`, `YangMills.CombinedFlow.ex_antitone`, `YangMills.CombinedFlow.ell_antitone`, `YangMills.CombinedFlow.g_sum`, `YangMills.CombinedFlow.V_zero`, `YangMills.CombinedFlow.V_at_b2`, `YangMills.CombinedFlow.comb_threshold`, `YangMills.CombinedFlow.comb_consts`, `YangMills.CombinedFlow.comb_gap` | θ₂ = 1 − 2gβ²V with g = e_z + 3e_x = 3/40, V(0) = 5/4 and V(0.3626) ≥ 0.4513; θ₂λ stays below 1 up to 0.3626; the ten rows use the binary powering of `OrbitBound` with λ'' = θ₂λ. |
@@ -236,7 +237,8 @@ YangMills/
   RefinementCompare.lean    no comparison of resolutions gives the refinement bound
   OrbitBound.lean           certified ranges and the orbit bound
   TwoDoublings.lean         two doublings, lattice gap beyond one third, spectral criteria
-  OrbitBoundSix.lean        six doublings (orbit constant 2e-4), further certified tails
+  OrbitBoundSix.lean        six doublings, further certified tails
+  FractionalSteps.lean      convex elongation, fractional steps, orbit constant 2e-3
   AveragedSource.lean       arithmetic of the averaged-source star threshold
   AveragedTails.lean        certified tails past the star threshold
   CombinedFlow.lean         combined flow, five neighbours, third table of tails
