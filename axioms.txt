@@ -1,4 +1,4 @@
-2235 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+2254 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'YangMills.nogo_no_gapped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.limit_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.holleyStroock_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -372,3 +372,22 @@
 'YangMills.ThreeSheets.crowd_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.ThreeSheets.crowd_counts' depends on axioms: [propext]
 'YangMills.ThreeSheets.open_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.corner_edges' does not depend on any axioms
+'YangMills.MeetingPoint.corner_cycles' depends on axioms: [propext]
+'YangMills.MeetingPoint.seam_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.smallest_crowded' does not depend on any axioms
+'YangMills.MeetingPoint.cat_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.cat_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.seven_edge_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.root_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.wrap_factor' depends on axioms: [propext]
+'YangMills.MeetingPoint.y5_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.y5_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.y5_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.tail_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.tail_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.far_pow'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.onemeet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.onemeet_bound_2024' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.meet_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.MeetingPoint.meet_total' depends on axioms: [propext, Classical.choice, Quot.sound]
