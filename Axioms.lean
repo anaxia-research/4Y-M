@@ -275,3 +275,11 @@ elab "#audit_yang_mills" : command => do
 #print axioms YangMills.DenseSites.core_sum
 #print axioms YangMills.DenseSites.x4048
 #print axioms YangMills.DenseSites.second_strip
+#print axioms YangMills.CubeContinuations.cubes_through_plaquette
+#print axioms YangMills.CubeContinuations.tree_le
+#print axioms YangMills.CubeContinuations.fixed1
+#print axioms YangMills.CubeContinuations.fixed2
+#print axioms YangMills.CubeContinuations.family1
+#print axioms YangMills.CubeContinuations.cbox2
+#print axioms YangMills.CubeContinuations.family2
+#print axioms YangMills.CubeContinuations.patch_norm_sum
