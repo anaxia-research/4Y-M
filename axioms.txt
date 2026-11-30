@@ -1,4 +1,4 @@
-2056 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+2058 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'YangMills.nogo_no_gapped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.limit_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.holleyStroock_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -252,3 +252,5 @@
 'YangMills.StepEnergy.width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.StepEnergy.factor_one_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.StepEnergy.factor_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StepEnergy.exp_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.StepEnergy.doubling_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

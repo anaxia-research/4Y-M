@@ -290,3 +290,5 @@ elab "#audit_yang_mills" : command => do
 #print axioms YangMills.StepEnergy.width_bound
 #print axioms YangMills.StepEnergy.factor_one_loop
 #print axioms YangMills.StepEnergy.factor_crossover
+#print axioms YangMills.StepEnergy.exp_sub_one_le
+#print axioms YangMills.StepEnergy.doubling_ratio

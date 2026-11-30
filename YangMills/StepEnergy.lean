@@ -10,6 +10,8 @@ pressure along the passage is at most `(2κ/e) Σ_i e^{-T m_i}`.
 * `weight_le`: `x e^{-x} ≤ (2/e) e^{-x/2}` for `x ≥ 0`.
 * `mouth_bound`: the finite-sum form of the bound on `∂_u X(2T; u)`.
 * `width_avg`, `width_bound`: every step of the orbit has `Δb < log 2 / 2.59123 < 0.2675`.
+* `exp_sub_one_le`, `doubling_ratio`: below `2.3·10⁻⁴` the doubling `X(2T) ≤ (e^{64X(T)} - 1)²`
+  does not raise the pressure.
 * `factor_one_loop`, `factor_crossover`: `2κΔb/e < 0.53` at `κ = 3π²/11`, `Δb = 0.2675`, and
   `< 0.66` at `κ = 3.31`.
 -/
@@ -103,6 +105,19 @@ theorem factor_one_loop : 2 * (3 * π ^ 2 / 11) * (2675 / 10000) / exp 1 < 53 / 
 theorem factor_crossover : 2 * (331 / 100 : ℝ) * (2675 / 10000) / exp 1 < 66 / 100 := by
   have he := exp_one_gt_d9
   rw [div_lt_iff₀ (by linarith)]
+  nlinarith
+
+/-- `e^y - 1 ≤ y/(1 - y)` for `0 ≤ y < 1`. -/
+theorem exp_sub_one_le (y : ℝ) (h0 : 0 ≤ y) (h1 : y < 1) : exp y - 1 ≤ y / (1 - y) := by
+  have h := exp_bound_div_one_sub_of_interval h0 h1
+  have hpos : 0 < 1 - y := by linarith
+  have : 1 / (1 - y) - 1 = y / (1 - y) := by field_simp; ring
+  linarith
+
+/-- The doubling at fixed coupling does not raise the pressure below `2.3·10⁻⁴`:
+`4096 x ≤ 0.9705 (1 - 64x)²` for `0 ≤ x ≤ 2.3·10⁻⁴`. -/
+theorem doubling_ratio (x : ℝ) (h0 : 0 ≤ x) (h1 : x ≤ 23 / 100000) :
+    4096 * x ≤ 9705 / 10000 * (1 - 64 * x) ^ 2 := by
   nlinarith
 
 end YangMills.StepEnergy
