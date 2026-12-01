@@ -490,3 +490,15 @@ elab "#audit_yang_mills" : command => do
 #print axioms YangMills.MeetingNodes.nodes_small
 #print axioms YangMills.MeetingNodes.nodes_total
 #print axioms YangMills.MeetingNodes.nodes_strip
+#print axioms YangMills.JunctionSplit.ys_FU
+#print axioms YangMills.JunctionSplit.split_conds
+#print axioms YangMills.JunctionSplit.split_eps
+#print axioms YangMills.JunctionSplit.split_hub_mono
+#print axioms YangMills.JunctionSplit.split_root_mono
+#print axioms YangMills.JunctionSplit.gRoot_eq
+#print axioms YangMills.JunctionSplit.split_iso
+#print axioms YangMills.JunctionSplit.split_child
+#print axioms YangMills.JunctionSplit.split_fixed
+#print axioms YangMills.JunctionSplit.split_root
+#print axioms YangMills.JunctionSplit.split_total
+#print axioms YangMills.JunctionSplit.split_strip
