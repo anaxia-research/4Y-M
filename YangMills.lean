@@ -70,3 +70,4 @@ import YangMills.MeetingPoint
 import YangMills.AllMeet
 import YangMills.PartialStarClosure
 import YangMills.MeetingNodes
+import YangMills.JunctionSplit
