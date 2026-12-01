@@ -523,3 +523,13 @@ elab "#audit_yang_mills" : command => do
 #print axioms YangMills.LongBaseBox.long_total
 #print axioms YangMills.LongBaseBox.long_strip
 #print axioms YangMills.LongBaseBox.long_gain
+#print axioms YangMills.NearPairs.ysP_lt
+#print axioms YangMills.NearPairs.ysP_le_one
+#print axioms YangMills.NearPairs.lpsi_mono
+#print axioms YangMills.NearPairs.near_dec
+#print axioms YangMills.NearPairs.near_split
+#print axioms YangMills.NearPairs.near_tail
+#print axioms YangMills.NearPairs.near_value
+#print axioms YangMills.NearPairs.near_bound
+#print axioms YangMills.NearPairs.near_strip
+#print axioms YangMills.NearPairs.near_example

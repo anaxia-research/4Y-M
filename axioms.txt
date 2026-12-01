@@ -1,4 +1,4 @@
-2411 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+2422 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'YangMills.nogo_no_gapped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.limit_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.holleyStroock_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -485,3 +485,13 @@
 'YangMills.LongBaseBox.long_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.LongBaseBox.long_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.LongBaseBox.long_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.NearPairs.ysP_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.NearPairs.ysP_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.NearPairs.lpsi_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.NearPairs.near_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.NearPairs.near_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.NearPairs.near_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.NearPairs.near_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.NearPairs.near_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.NearPairs.near_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.NearPairs.near_example' depends on axioms: [propext]

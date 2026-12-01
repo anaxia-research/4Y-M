@@ -72,3 +72,4 @@ import YangMills.PartialStarClosure
 import YangMills.MeetingNodes
 import YangMills.JunctionSplit
 import YangMills.LongBaseBox
+import YangMills.NearPairs
