@@ -533,3 +533,10 @@ elab "#audit_yang_mills" : command => do
 #print axioms YangMills.NearPairs.near_bound
 #print axioms YangMills.NearPairs.near_strip
 #print axioms YangMills.NearPairs.near_example
+#print axioms YangMills.OrbitLimits.log_two_margin
+#print axioms YangMills.OrbitLimits.bounded_orbit
+#print axioms YangMills.OrbitLimits.half_le_exp
+#print axioms YangMills.OrbitLimits.cube_constant
+#print axioms YangMills.OrbitLimits.act_lower
+#print axioms YangMills.OrbitLimits.kp_fails
+#print axioms YangMills.OrbitLimits.click_sum

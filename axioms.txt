@@ -1,4 +1,4 @@
-2422 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+2429 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'YangMills.nogo_no_gapped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.limit_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.holleyStroock_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -495,3 +495,10 @@
 'YangMills.NearPairs.near_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.NearPairs.near_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.NearPairs.near_example' depends on axioms: [propext]
+'YangMills.OrbitLimits.log_two_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OrbitLimits.bounded_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OrbitLimits.half_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OrbitLimits.cube_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OrbitLimits.act_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OrbitLimits.kp_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OrbitLimits.click_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
