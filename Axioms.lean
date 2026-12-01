@@ -540,3 +540,8 @@ elab "#audit_yang_mills" : command => do
 #print axioms YangMills.OrbitLimits.act_lower
 #print axioms YangMills.OrbitLimits.kp_fails
 #print axioms YangMills.OrbitLimits.click_sum
+#print axioms YangMills.AllGroups.exp_r_sub_one_lt
+#print axioms YangMills.AllGroups.sup_f_lt
+#print axioms YangMills.AllGroups.kappa_gt
+#print axioms YangMills.AllGroups.strong_coupling_T9
+#print axioms YangMills.AllGroups.ratio_lt_one

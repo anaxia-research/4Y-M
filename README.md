@@ -48,6 +48,7 @@ doi:[10.20944/preprints202611.1282.v3](https://doi.org/10.20944/preprints202611.
 | No comparison of resolutions gives (R): a same-physics comparison plus the smaller pressure of the physically larger coarse box does not imply (R); absolute smallness X ≤ 10⁻⁷·2⁻ʲ of the fine box does, and it is a gap bound | proved (`RefinementCompare.lean`) |
 | Certified tails of (R): X(2024·2ʲ; b) < 10⁻⁷·2⁻ʲ for 1/3 < b ≤ B and j ≥ J, for (J, B) = (0, 0.3449), …, (10, 0.36089), each row checked in exact integer arithmetic | proved (`OrbitBound.lean`) |
 | A fixed box at large coupling: X(2024; 10²⁰) > 0.69, so the absolute bound fails at every fixed step | proved (`OrbitBound.lean`) |
+| Every compact simple group: no zeros of the datum tori in |β_W| ≤ 0.0026 (e^{0.0026} − 1 < 0.00260339, sup f < 0.0052204, κ > 0.0054133), and Z*_G(T, 0.0013) for T ≥ 9 (12288·0.0026·9⁵·2⁻³⁶ < 1/4097; T⁵2⁻⁴ᵀ decreasing) | proved (`AllGroups.lean`) |
 | The orbit bound (A) gives (P) on a box sixteen times larger, hence the gap; (R) implies (A) | proved (`OrbitBound.lean`) |
 | Two doublings suffice: (A) gives the one-cube datum at four times the box, so Δ = log(63/32)/(4τ) | proved (`TwoDoublings.lean`) |
 | Fractional steps: the dual free energy is convex (Hölder), so the elongation factor is (m−T)/(m₀−T), 3 instead of 4 for a doubling, and the box may grow by any rational factor k ≥ 1 per step; a total rise of at most 2·10⁻³ along each orbit, twelve times the constant of (A), gives the one-cube datum at 31 times the box, with Δ = log(63/32)/(31τ); chain 20336 → 19926 → … → 5582 → 3501 → 911 (units 10⁻⁷) on the grid S/4 | proved (`FractionalSteps.lean`); the trace-class form of the convexity and the limit in the exchange identity are in the paper |
@@ -110,11 +111,11 @@ constant and threshold of the main theorems is proved here from its definition.
 
 | | |
 |---|---|
-| Modules | 84 |
-| Theorems and lemmas | 1370 |
+| Modules | 85 |
+| Theorems and lemmas | 1375 |
 | Definitions | 269 |
 | Lines | about 17,700 |
-| Theorems audited | 2,429 (all declarations in the `YangMills` namespace, including auxiliary ones) |
+| Theorems audited | 2,434 (all declarations in the `YangMills` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.33.0, Mathlib `v4.33.0` |
 
