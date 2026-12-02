@@ -551,6 +551,7 @@ elab "#audit_yang_mills" : command => do
 #print axioms YangMills.ClosureConjecture.matched_of_vacuum
 #print axioms YangMills.ClosureConjecture.refinement_of_matched
 #print axioms YangMills.ClosureConjecture.closure_chain_pressure
+#print axioms YangMills.ClosureConjecture.closure_chain_pressure_long
 #print axioms YangMills.ClosureConjecture.remark_R5_not_all_matched
 #print axioms YangMills.ClosureConjecture.remark_R5_remainder
 #print axioms YangMills.ClosureConjecture.lambda0_gt
