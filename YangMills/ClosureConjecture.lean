@@ -18,6 +18,7 @@ continuity argument of Theorem R.11) are proved in the paper and are not formali
 * `closure_of_small_pressure` : Theorem R.4(d), small pressure gives the matching.
 * `telescope`, `budget_sum`, `closure_chain_pressure` : Theorem R.4(c), the telescoped bound
   `X(T∗ 2ⁿ; β) ≤ 3.38·10⁻⁵ < 1/28684`.
+* `long_base_box`, `closure_chain_pressure_long` : the closure chain on the base box `2ᵏ T∗`.
 * `remark_R5_traces`, `remark_R5_not_all_matched`, `remark_R5_remainder` : Remark R.5.
 * `lambda0_gt`, `lambda0_lt`, `lambda0_eq_two_arsinh`, `lambda0_half`, `exp_lambda0` :
   `Λ₀ = 2 log(2 + √3) = 2 arsinh √3 = 4 arsinh(1/√2) ∈ (2.6339, 2.634)`, `e^{Λ₀} = 7 + 4√3`.
@@ -200,6 +201,22 @@ theorem closure_chain_pressure (X : ℕ → ℝ) (n : ℕ)
   have ht := telescope X ej n h
   have hs := budget_sum n
   refine ⟨by linarith, by norm_num⟩
+
+/-- Longer base boxes: `2⁹ T∗ = 518144` and the factor `2⁹ = 512` in the time scale. -/
+theorem long_base_box : 2 ^ 9 * 1012 = 518144 ∧ 2 ^ 9 * 2024 = 512 * 2024 := by norm_num
+
+/-- Closure with the base box `2ᵏ T∗`, `k ≥ 1`, arithmetic: the telescoped refinement
+inequalities and the base bound `X(2ᵏT∗; βₙ) < 10⁻⁷ 2^{1-k}` give `X(2ᵏ T∗ 2ⁿ; β) < 3·10⁻⁷`,
+below `1/28684`. -/
+theorem closure_chain_pressure_long (k : ℕ) (X : ℕ → ℝ) (n : ℕ)
+    (h : ∀ i < n, X i ≤ X (i + 1) + ej (n - 1 - i))
+    (hbase : X n < (1 / 2) ^ (k - 1) / 10 ^ 7) :
+    X 0 < 3 / 10 ^ 7 ∧ (3 / 10 ^ 7 : ℝ) < 1 / 28684 := by
+  have ht := telescope X ej n h
+  have hs := budget_sum n
+  have hk : (1 / 2 : ℝ) ^ (k - 1) / 10 ^ 7 ≤ 1 / 10 ^ 7 :=
+    div_le_div_of_nonneg_right (pow_le_one₀ (by norm_num) (by norm_num)) (by norm_num)
+  exact ⟨by linarith, by norm_num⟩
 
 /-! ## Remark R.5 -/
 
