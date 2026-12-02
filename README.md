@@ -2,7 +2,7 @@
 
 Lean 4 and Mathlib formalization for the paper
 
-**The 4D Yang–Mills Mass Gap from a Finite-Volume Bound**
+**The Yang–Mills Gap from a Finite-Volume Bound**
 
 ## Authors
 
@@ -27,8 +27,8 @@ Lean 4 and Mathlib formalization for the paper
   sanjeevan9905@gmail.com.
   ORCID [0000-0002-6148-1421](https://orcid.org/0000-0002-6148-1421).
 
-Current submission: 246499 (accepted 3 December 2026, 433 pages).
-Previous version: Preprints 202611.1282, version 3,
+This repository accompanies the version of Preprints 202611.1282 that follows
+submission 246499 (accepted 3 December 2026). Earlier version: version 3,
 doi:[10.20944/preprints202611.1282.v3](https://doi.org/10.20944/preprints202611.1282.v3).
 
 ## What the paper proves
@@ -94,9 +94,10 @@ doi:[10.20944/preprints202611.1282.v3](https://doi.org/10.20944/preprints202611.
 | Removing the vacuum: Y = F + d with 0 ≤ d ≤ K·2⁻ⁱ, K < 4.17·10⁻¹¹, and the variation inequalities, so (B) implies (A) | proved (`OrbitBound.lean`) |
 | The orbit bound (A) (Definition `ly:def:orbit`), the one input of the main corollary; the refinement bound (R) (Conjecture `ly:conj:R`) implies it; with its constant raised from 1.664·10⁻⁴ to 2·10⁻³ it still gives the gap (`FractionalSteps.lean`); in the tower of stars the base rung and the first step for 1/3 < β ≤ 0.3484 are proved; beyond 0.3484, on the rest of the first strip, it reduces to the closed polymers that Bhattacharjee's surgery does not separate (`Surgery.lean`), and, through Bhattacharjee's gluing of pieces, to the fat self-touching surfaces with at most 120 plaquettes and the polymers with crowded seams or overlapping sheets (`Gluing.lean`), with the fat surfaces up to 24 plaquettes counted exactly (`FatWindow.lean`), and, as the seams pay for themselves, to the polymers with crowded seams or overlapping sheets (`SeamPay.lean`), and, with three sheets on a link, to the polymers in which two seams meet and the unfolded pieces that overlap themselves (`ThreeSheets.lean`), and, at one meeting point, to the polymers in which seams meet at two sites or which contain a smaller closed polymer, and the unfolded pieces that overlap themselves (`MeetingPoint.lean`), and, with the core through the meeting point, to the polymers in which seams meet at two or more sites and the unfolded pieces that overlap themselves (`AllMeet.lean`), and, with the pieces in which seams meet as nodes of the tree, to the polymers of at least 26 plaquettes in which seams meet at two or more sites and the unfolded pieces that use a plaquette twice (`MeetingNodes.lean`), and, with Bhattacharjee's junction split, to the linked polymers, in which one block holds two meeting sites, and the same unfolded pieces (`JunctionSplit.lean`), with 6.99·10⁻³ per link for them on the base box 2¹⁰·1012 (`LongBaseBox.lean`), of which the two meeting points side by side take 3.25·10⁻³ (`NearPairs.lean`), beyond the dense sectors and their continuations by cubes; the second step reduces to the same local criterion (`StarTower.lean`, `FirstStepWide.lean`, `SurfaceGrowth.lean`, `DenseSites.lean`, `CubeContinuations.lean`) | proved up to β = 0.3484; with the base box 2⁹·1012, up to β = 0.3626 (`BaseBox.lean`) |
 | The bound (P), equivalently the endpoint condition (E_D): the finite-volume mass gap uniformly in the lattice spacing. It is not a second hypothesis: the orbit bound (A) gives it on a box sixteen times larger (Theorem `ly:thm:orbit`) | proved from (A) (`OrbitBound.lean`) |
-| Spectral ladder and the closure chain (Appendix R, Theorem R.4): matched levels with remainder epsilon_j = 10⁻⁷·2⁻ʲ at the rungs of the two-loop orbit imply the closure conjecture, which implies (R), which implies (A) and hence the gap; closure holds for 1/3 < b ≤ 0.34658 (certified in `OrbitBound.lean`) | proved from (Conjecture R.3), the conjecture proved on [1/3, 0.34658] (`ClosureConjecture.lean`) |
-| Free fields under refinement (Appendix R, Theorem R.8): one-particle energies omega_mu(k) = 2 arsinh(1/2 sqrt(mu²+k²)), cutoff Lambda_0 = 2 log(2+sqrt 3) > 2.63; levels match below Lambda_0, fail above; remainder D_{S_j} ≤ 56 S_j³ e^{-Lambda_0 S_j}/(1-e^{-Lambda_0 S_j}) < 10⁻¹¹⁴⁶·2⁻ʲ on the closure-conjecture boxes | proved (`ClosureConjecture.lean`) |
-| Z_2 no-closure (Appendix R, Theorem R.11): X(T; 9.98) ≥ F_tw ≥ log(8/1.007) > 2.072 at K = 2.495, so every budget below 2.07 is exceeded on the orbit of beta = 9.98 | proved (`ClosureConjecture.lean`, using `CentreTwists.lean`) |
+| Matched levels (Appendix R, Definition R.1, Lemma R.2): a matching of the levels of A into those of B with remainder ε gives Tr A^{2m} ≤ e^ε Tr B^m; it bounds the level counts; the full ladder gives remainder 0, and a small pressure gives remainder ε through the vacuum | proved for finite eigenvalue lists (`ClosureConjecture.lean`) |
+| The closure chain (Theorem R.4): the spectral ladder on the rungs implies the closure conjecture (Conjecture R.3), which implies (R) on the rungs and hence X(T∗ 2ⁿ; β) ≤ 3.38·10⁻⁵ < 1/28684, the bound (P) and the gap; the conjecture holds wherever X(2S_j; b) ≤ e_j = 10⁻⁷·2⁻ʲ, in particular for 1/3 < b ≤ 0.34658 | algebra, telescoping and constants proved (`ClosureConjecture.lean`; the row J = 0 of the third table is `combrow0` in `CombinedFlow.lean`) |
+| Free fields under refinement (Lemma R.7, Theorem R.8, Corollary R.9): ω_μ(k) = 2 arsinh(½√(μ² + k̂²)), Λ₀ = 2 log(2 + √3) = 2 arsinh √3 ∈ (2.6339, 2.634); refinement raises every shared mode, every added mode has ω ≥ Λ₀/2; the remainder D_T ≤ 56 T³ e^{−Λ₀T}/(1 − e^{−Λ₀T}) is below 10⁻¹¹⁴⁶·2⁻ʲ on the boxes S_j = 1012·2ʲ and sums to less than 10⁻¹¹⁰⁰; the matched mass μ' ≤ μ√(4 + μ²) is sharp; along μ ↦ 2μ the pressure stays below 3·10⁻¹⁸ and T∗2ⁿE₁ > 40 | mode inequalities and constants proved (`ClosureConjecture.lean`); the diagonalisation of the free transfer matrix (Lemma R.6), the growth comparison of Theorem R.8(iii) and the blocking isometry of Theorem R.8(v) are proved in the paper, not in Lean |
+| No closure for Z₂ (Theorem R.11): at K = 2.495 seven twisted ratios at most 10⁻³ give F_tw ≥ log(8/1.007) > 2.072, so refinement inequalities with total budget below 2.07 cannot telescope along the orbit of 9.98 | arithmetic and the telescoping contradiction proved (`ClosureConjecture.lean`); the continuity choice of the band is in the paper |
 | The closure conjecture beyond beta_W = 0.34658, in particular across the crossover | conjectured (Conjecture R.3; open) |
 
 [![Lean](https://github.com/anaxia-research/4Y-M/actions/workflows/lean.yml/badge.svg)](https://github.com/anaxia-research/4Y-M/actions/workflows/lean.yml)
@@ -112,32 +113,27 @@ twists and two static sources, and the quasi-Lee–Yang zeros of two finite tori
 together with the transport of zero-free domains to the twisted ratios, the
 zero-free strips at every coupling and the count of the zeros, the defect
 ledger, the one-box reduction and the box certificate on the star range, and
-the level-matching and closure-conjecture analysis of Appendix R (spectral
-ladder, free-field remainder bound, Z_2 no-closure). Every explicit constant
+the finite algebra and the constants of the closure-conjecture appendix
+(matched levels, the closure chain, free fields under refinement, no closure
+for Z₂). Every explicit constant
 and threshold of the main theorems is proved here from its definition.
 
 | | |
 |---|---|
 | Modules | 86 |
-| Theorems and lemmas | 1386 |
-| Definitions | 269 |
-| Lines | about 17,950 |
-| Theorems audited | 2,434 (all declarations in the `YangMills` namespace outside `ClosureConjecture`, including auxiliary ones; the eleven new Appendix R items are stated in `ClosureConjecture.lean`) |
+| Theorems and lemmas | 1426 |
+| Definitions | 370 |
+| Lines | about 18,000 |
+| Theorems audited | 2,497 (all declarations in the `YangMills` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.33.0, Mathlib `v4.33.0` |
 
-No file outside `ClosureConjecture.lean` contains `sorry`, `admit`, a new
-`axiom`, `native_decide` or an `@[implemented_by]` attribute.
-`ClosureConjecture.lean` carries two `sorry`-annotated items: the spectral
-continuity of the transfer matrix (requires a Mathlib Hilbert-Schmidt theorem
-not yet in the library) and the explicit numerical bound on the remainder
-(requires certified real-arithmetic evaluation); every other declaration in
-that file is proved from first principles. [`Axioms.lean`](Axioms.lean)
-collects every theorem in the `YangMills` namespace and fails unless each
-depends only on the three standard axioms; its output is
-[`axioms.txt`](axioms.txt). Constants are proved in exact arithmetic or by
-explicit bounds on exp, log and √; none is taken from a floating-point
-computation.
+No file contains `sorry`, `admit`, a new `axiom`, `native_decide` or an
+`@[implemented_by]` attribute. [`Axioms.lean`](Axioms.lean) collects every
+theorem in the `YangMills` namespace and fails unless each depends only on the
+three standard axioms; its output is [`axioms.txt`](axioms.txt). Constants are
+proved in exact arithmetic or by explicit bounds on exp, log and √; none is
+taken from a floating-point computation.
 
 ## Building
 
@@ -248,9 +244,16 @@ Each row names a statement and the Lean theorems that prove it.
 | A larger zero-free disc | `YangMills.LargerDisc.MH_eq`, `YangMills.LargerDisc.MI_eq`, `YangMills.LargerDisc.step_odd`, `YangMills.LargerDisc.step_single`, `YangMills.LargerDisc.step_even`, `YangMills.LargerDisc.root_bound`, `YangMills.LargerDisc.kp_criterion`, `YangMills.LargerDisc.even_sets_growth`, `YangMills.LargerDisc.sixth_moment_half` | The cost identities; the step inequalities for odd, single and even links; the root bound; the Kotecky-Preiss criterion; growth of even sets; the sixth-moment step. |
 | The free pressure on one box | `YangMills.FreePressure.omega_le`, `YangMills.FreePressure.gap_le`, `YangMills.FreePressure.mode_ge`, `YangMills.FreePressure.exp_pi_lt`, `YangMills.FreePressure.exp_neg_pi_gt`, `YangMills.FreePressure.free_pressure_ge`, `YangMills.FreePressure.free_pressure_gt`, `YangMills.FreePressure.singlet_pressure_gt`, `YangMills.FreePressure.free_violates`, `YangMills.FreePressure.singlet_violates` | The lowest mode energy 2 arsinh(sin(π/2T)) ≤ π/T, so 2T·E₁ ≤ 2π; each of the 36 lowest modes adds at least e^{−π} > 1/55 to the pressure, so X > 1/2 > 10⁴ x_*; the 78 colour-invariant two-mode states give X ≥ log(1 + 78e^{−2π}) > 1/50 > 500 x_*. |
 | The box certificate on the star range | `YangMills.StarCert.ratio_le`, `YangMills.StarCert.q_admissible_third`, `YangMills.StarCert.starBound_third`, `YangMills.StarCert.starBound_seven_twentieths`, `YangMills.StarCert.xstar_lower`, `YangMills.StarCert.certificate_of_star`, `YangMills.StarCert.certificate_third`, `YangMills.StarCert.oneloop_step_lt_third` | The box certificate X(T_*; b) ≤ x_* holds on [0, 1/3] for T_* = 1012 (and on [0, 7/20] for T_* = 2860): x_* ≥ 1/28684, and the star bound 𝔅(1/3, 1012, 575769/500000) ≤ 1/28684 in exact rational arithmetic; the one-loop step c₁ log 2 is below 1/3. |
-| Free-field cutoff bounds (Appendix R) | `YangMills.ClosureConjecture.lambda0_gt`, `YangMills.ClosureConjecture.lambda0_lt` | Lambda_0 = 2 log(2 + sqrt 3) satisfies 2.63 < Lambda_0 < 2.634. |
-| Free-field remainder on closure boxes (Appendix R) | `YangMills.ClosureConjecture.remainder_lt_threshold`, `YangMills.ClosureConjecture.free_fields_close` | D_{S_j} ≤ 10^{−1146}·2^{−j} < 10^{−7}·2^{−j} = epsilon_j for all j ≥ 0, where S_j = 1012·2^j. |
-| Z_2 budget excess (Appendix R) | `YangMills.ClosureConjecture.z2_free_energy_lb`, `YangMills.ClosureConjecture.z2_noclosure_budget_exceeded` | log(8/1.007) > 2.072, confirming that the Z_2 twisted free energy exceeds every epsilon_j. |
+| Every compact simple group | `YangMills.AllGroups.exp_r_sub_one_lt`, `YangMills.AllGroups.sup_f_lt`, `YangMills.AllGroups.kappa_gt`, `YangMills.AllGroups.strong_coupling_T9`, `YangMills.AllGroups.ratio_lt_one` | e^{0.0026} − 1 < 0.00260339, so sup f < 0.0052204 < κ, as 1/(25e²) > 0.0054133; 12288·0.0026·9⁵·2⁻³⁶ < 2.8·10⁻⁵ < 1/4097; ((T+1)/T)⁵/16 < 1 for T ≥ 2. |
+| Matched levels | `YangMills.ClosureConjecture.matched_trace`, `YangMills.ClosureConjecture.matched_counts`, `YangMills.ClosureConjecture.matched_of_ladder`, `YangMills.ClosureConjecture.matched_of_vacuum` | Lemma R.2: Tr A^{2m} ≤ e^ε Tr B^m; retained levels are no more numerous than coarse levels at every threshold; the ladder gives remainder 0; the vacuum gives remainder ε when Tr A^{2m} ≤ e^ε. |
+| The closure chain | `YangMills.ClosureConjecture.refinement_of_matched`, `YangMills.ClosureConjecture.closure_of_small_pressure`, `YangMills.ClosureConjecture.telescope`, `YangMills.ClosureConjecture.closure_chain_pressure` | Theorem R.4: matching gives X₁ ≤ X₂ + ε; X ≤ ε gives the matching; the rungs telescope to X(T∗2ⁿ; β) ≤ 3.36·10⁻⁵ + 2·10⁻⁷ = 3.38·10⁻⁵ < 1/28684. |
+| Remark R.5 | `YangMills.ClosureConjecture.remark_R5_traces`, `YangMills.ClosureConjecture.remark_R5_not_all_matched`, `YangMills.ClosureConjecture.remark_R5_remainder` | Tr A² = 1.5 < 1.8 = Tr B, yet 1 and 1/2 cannot both be matched into 1, 0.4, 0.4, and the level set aside costs a remainder above 0.24. |
+| The free-field cutoff | `YangMills.ClosureConjecture.lambda0_gt`, `YangMills.ClosureConjecture.lambda0_lt`, `YangMills.ClosureConjecture.lambda0_eq_two_arsinh`, `YangMills.ClosureConjecture.lambda0_half`, `YangMills.ClosureConjecture.exp_lambda0` | 2.6339 < Λ₀ = 2 log(2 + √3) = 2 arsinh √3 = 4 arsinh(1/√2) < 2.634, and e^{Λ₀} = 7 + 4√3. |
+| One refinement step of the free modes | `YangMills.ClosureConjecture.khat2_refine`, `YangMills.ClosureConjecture.arsinh_two_mul_le`, `YangMills.ClosureConjecture.omega_refine`, `YangMills.ClosureConjecture.khat2_added`, `YangMills.ClosureConjecture.omega_added` | Lemma R.7: sin²(k/2) ≤ 4 sin²(k/4), arsinh 2u ≤ 2 arsinh u, so 2ω_μ(ιk) ≥ ω_{μ'}(k) for μ' ≤ 2μ; an added momentum has k̂² ≥ 2 and ω ≥ Λ₀/2. |
+| The free remainder | `YangMills.ClosureConjecture.remainder_le_bound`, `YangMills.ClosureConjecture.growth`, `YangMills.ClosureConjecture.remainder_lt`, `YangMills.ClosureConjecture.free_fields_close`, `YangMills.ClosureConjecture.remainder_sum` | Theorem R.8(i): D_T ≤ 56 T³ e^{−Λ₀T}/(1 − e^{−Λ₀T}); with e^{Λ₀} ≥ 13.928, D_{S_j} < 10⁻¹¹⁴⁶·2⁻ʲ < e_j and Σ_j D_{S_j} < 10⁻¹¹⁰⁰. |
+| The matched mass | `YangMills.ClosureConjecture.lowest_level_sharp`, `YangMills.ClosureConjecture.below_cutoff_iff` | Theorem R.8(iv): 2E₁(A) ≥ E₁(B) iff μ' ≤ μ√(4 + μ²); 2E₁(A) < Λ₀ iff μ < √2. |
+| The free closure scheme | `YangMills.ClosureConjecture.arsinh_inv32`, `YangMills.ClosureConjecture.omega_ge_of_mass`, `YangMills.ClosureConjecture.pressure_tail`, `YangMills.ClosureConjecture.free_tail_modes`, `YangMills.ClosureConjecture.free_closure_scheme`, `YangMills.ClosureConjecture.free_closure_level` | Corollary R.9: 2 arsinh(1/32) > 0.062489, (2T∗)³ e^{−63.23}/(1 − e^{−63.23}) < 2.9·10⁻¹⁸, so X^fr(T∗2ⁿ; μ) < 3·10⁻¹⁸ and T∗2ⁿE₁ > 40. |
+| No closure for Z₂ | `YangMills.ClosureConjecture.log_eight_div_gt`, `YangMills.ClosureConjecture.twisted_free_energy_lb`, `YangMills.ClosureConjecture.z2_no_closure` | Theorem R.11: F_tw = log(8/(1 + Σ seven ratios)) ≥ log(8/1.007) > 2.072, which contradicts a telescoped bound below 2.07. |
 
 ## Scope
 
@@ -333,7 +336,9 @@ YangMills/
   TwistedBox.lean           twisted boxes at weak coupling
   TwistAll.lean             twisted boxes for every group
   LargerDisc.lean           a zero-free disc of radius 0.09
-  ClosureConjecture.lean    Appendix R: level matching, free-field remainder, Z_2 no-closure
+  OrbitLimits.lean          limits of two routes to the orbit bound; the local criterion fails from b = 1.28
+  AllGroups.lean            every compact simple group: zero-free disc |β_W| ≤ 0.0026, strong coupling at T = 9
+  ClosureConjecture.lean    matched levels, the closure chain, free fields under refinement, no closure for Z₂
   StrongCoupling/
     Thresholds.lean         Dobrushin threshold at the sharp quarter
     ZonalBound.lean         zonal half of the sharp quarter
@@ -374,7 +379,7 @@ the research workspace of Deep Bhattacharjee, and its construction engine
 @misc{Bhattacharjee2026YangMills,
   author       = {Bhattacharjee, Deep and Bhattacharya, Ushashi and Lockwood, James Montgomery
                   and Romanov, Tristan and Sessford, Ikailo John and Singha Roy, Sanjeevan},
-  title        = {The 4{D} {Yang--Mills} Mass Gap from a Finite-Volume Bound},
+  title        = {The {Yang--Mills} Gap from a Finite-Volume Bound},
   year         = {2026},
   note         = {Preprint},
   url          = {https://github.com/anaxia-research/4Y-M}
