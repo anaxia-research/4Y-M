@@ -37,6 +37,8 @@ The certified row behind Theorem R.4(d) (`X(2024; b) < 10⁻⁷` for `1/3 < b �
 column `J = 0` of the third table) is `combrow0` in `CombinedFlow.lean`.
 -/
 
+set_option exponentiation.threshold 2000
+
 namespace YangMills.ClosureConjecture
 
 open Finset
@@ -92,7 +94,7 @@ theorem matched_trace {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι]
           intro k hk
           rw [pow_mul]
           exact pow_le_pow_left₀ (sq_nonneg _) (hM1 k hk) m
-      _ = ∑ i ∈ S.image σ, b i ^ m := (Finset.sum_image hσ).symm
+      _ = ∑ i ∈ S.image σ, b i ^ m := (Finset.sum_image (f := fun i => b i ^ m) hσ).symm
       _ ≤ ∑ i, b i ^ m :=
           Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
             (fun i _ _ => pow_nonneg (hb i) m)
@@ -108,7 +110,7 @@ theorem matched_counts {ι κ : Type*} [Fintype ι] [Fintype κ] {a : ι → ℝ
   classical
   apply Finset.card_le_card_of_injOn σ
   · intro k hk
-    simp only [Finset.coe_filter, Set.mem_setOf_eq, Finset.mem_univ, true_and] at hk ⊢
+    simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and] at hk ⊢
     exact le_trans hk.2 (hM1 k hk.1)
   · exact hσ.mono (Finset.coe_subset.mpr (Finset.filter_subset _ _))
 
@@ -283,7 +285,7 @@ theorem two_arsinh_half_sqrt_two : 2 * Real.arsinh (√2 / 2) = Real.log (2 + �
     norm_num
   have hz : (√2 / 2 + √(3 / 2)) ^ 2 = 2 + √3 := by
     linear_combination (1 / 4 : ℝ) * h2 + h23 + h3
-  have hlog := Real.log_pow 2 (√2 / 2 + √(3 / 2))
+  have hlog := Real.log_pow (√2 / 2 + √(3 / 2)) 2
   push_cast at hlog
   unfold Real.arsinh
   rw [hin, ← hlog, hz]
@@ -339,8 +341,7 @@ theorem arsinh_two_mul_le (u : ℝ) (hu : 0 ≤ u) : Real.arsinh (2 * u) ≤ 2 *
   rwa [Real.arsinh_sinh] at this
 
 /-- Lemma R.7(a): if `0 ≤ μ' ≤ 2μ` and `k̂'² ≤ 4 k̂²`, then `ω_{μ'}(k') ≤ 2 ω_μ(k)`. -/
-theorem omega_refine (μ μ' K K' : ℝ) (hμ' : 0 ≤ μ') (hμμ : μ' ≤ 2 * μ) (hK : 0 ≤ K)
-    (hKK : K' ≤ 4 * K) : omega μ' K' ≤ 2 * omega μ K := by
+theorem omega_refine (μ μ' K K' : ℝ) (hμ' : 0 ≤ μ') (hμμ : μ' ≤ 2 * μ) (hKK : K' ≤ 4 * K) : omega μ' K' ≤ 2 * omega μ K := by
   unfold omega
   have hu : 0 ≤ √(μ ^ 2 + K) / 2 := by positivity
   have h4 : √(4 * (μ ^ 2 + K)) = 2 * √(μ ^ 2 + K) := by
@@ -390,8 +391,8 @@ theorem omega_added (μ K : ℝ) (hK : 2 ≤ K) : Lambda0 / 2 ≤ omega μ K := 
 
 /-! ## The remainder of the free matching: Theorem R.8(i) -/
 
-/-- `-log(1 - x) ≤ x/(1 - x) ≤ y/(1 - y)` for `0 ≤ x ≤ y < 1`. -/
-theorem neg_log_one_sub_le (x y : ℝ) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y < 1) :
+/-- `-log(1 - x) ≤ x/(1 - x) ≤ y/(1 - y)` for `x ≤ y < 1`. -/
+theorem neg_log_one_sub_le (x y : ℝ) (hxy : x ≤ y) (hy : y < 1) :
     -Real.log (1 - x) ≤ y / (1 - y) := by
   have h1x : 0 < 1 - x := by linarith
   have h1y : 0 < 1 - y := by linarith
@@ -403,10 +404,10 @@ theorem neg_log_one_sub_le (x y : ℝ) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y < 
 
 /-- A finite family of modes each with `x_k ≤ y < 1` contributes at most `#s · y/(1 - y)`. -/
 theorem added_modes_sum {κ : Type*} (s : Finset κ) (x : κ → ℝ) (y : ℝ)
-    (hx : ∀ k ∈ s, 0 ≤ x k) (hxy : ∀ k ∈ s, x k ≤ y) (hy : y < 1) :
+    (hxy : ∀ k ∈ s, x k ≤ y) (hy : y < 1) :
     ∑ k ∈ s, -Real.log (1 - x k) ≤ s.card * (y / (1 - y)) := by
   calc ∑ k ∈ s, -Real.log (1 - x k) ≤ ∑ _k ∈ s, y / (1 - y) :=
-        Finset.sum_le_sum (fun k hk => neg_log_one_sub_le _ _ (hx k hk) (hxy k hk) hy)
+        Finset.sum_le_sum (fun k hk => neg_log_one_sub_le _ _ (hxy k hk) hy)
     _ = s.card * (y / (1 - y)) := by rw [Finset.sum_const, nsmul_eq_mul]
 
 /-- The bound `56 T³ e^{-Λ₀T}/(1 - e^{-Λ₀T})` of Theorem R.8(i). -/
@@ -428,7 +429,7 @@ theorem remainder_le_bound {κ : Type*} (T : ℕ) (hT : 1 ≤ T) (s : Finset κ)
     apply Real.exp_le_exp.mpr
     have := hw k hk
     nlinarith
-  have := added_modes_sum s _ _ (fun k _ => (Real.exp_pos _).le) hmode hy
+  have := added_modes_sum s _ _ hmode hy
   rw [hs] at this
   unfold remainderBound
   rw [mul_div_assoc]
@@ -560,7 +561,8 @@ budget `e_j = 10⁻⁷·2⁻ʲ`. -/
 theorem free_fields_close (j : ℕ) : remainderBound (1012 * 2 ^ j) < ej j := by
   have h := remainder_lt j
   have : (1 / 2 : ℝ) ^ j / 10 ^ 1146 ≤ (1 / 2) ^ j / 10 ^ 7 :=
-    div_le_div_of_nonneg_left (by positivity) (by norm_num) (by norm_num)
+    div_le_div_of_nonneg_left (by positivity) (by norm_num)
+      (pow_le_pow_right₀ (by norm_num) (by norm_num))
   unfold ej
   linarith
 
@@ -596,8 +598,8 @@ theorem arsinh_inv32 : (0.062489 : ℝ) < 2 * Real.arsinh (1 / 32) := by
 theorem omega_ge_of_mass (μ K : ℝ) (hμ : 1 / 16 ≤ μ) (hK : 0 ≤ K) : 0.062489 < omega μ K := by
   unfold omega
   have h1 : μ ≤ √(μ ^ 2 + K) := by
-    rw [show μ = √(μ ^ 2) from (Real.sqrt_sq (by linarith)).symm]
-    exact Real.sqrt_le_sqrt (by nlinarith)
+    have := Real.sqrt_le_sqrt (show μ ^ 2 ≤ μ ^ 2 + K by linarith)
+    rwa [Real.sqrt_sq (by linarith)] at this
   have h2 := Real.arsinh_le_arsinh.mpr (show (1 : ℝ) / 32 ≤ √(μ ^ 2 + K) / 2 by linarith)
   linarith [arsinh_inv32]
 
@@ -621,7 +623,7 @@ theorem pressure_tail :
 /-- The level step of Corollary R.9: `e^{-y} < 3.1·10⁻¹⁸` forces `y > 40`. -/
 theorem level_gt_forty (y : ℝ) (h : Real.exp (-y) < 31 / 10 ^ 19) : 40 < y := by
   by_contra hy
-  push_neg at hy
+  have hy' : y ≤ 40 := not_lt.mp hy
   have h1 : Real.exp (-40) ≤ Real.exp (-y) := Real.exp_le_exp.mpr (by linarith)
   have h2 : Real.exp 40 ≤ 2.7182818286 ^ 40 := by
     rw [show (40 : ℝ) = (40 : ℕ) * 1 by norm_num, Real.exp_nat_mul]
@@ -669,7 +671,7 @@ theorem free_tail_modes {κ : Type*} (s : Finset κ) (hs : (s.card : ℝ) = 2024
     apply Real.exp_le_exp.mpr
     have := hw k hk
     linarith
-  have := added_modes_sum s _ _ (fun k _ => (Real.exp_pos _).le) hmode hy
+  have := added_modes_sum s _ _ hmode hy
   rw [hs] at this
   linarith [pressure_tail]
 
