@@ -2,7 +2,7 @@
 
 Lean 4 and Mathlib formalization for the paper
 
-**The Yang–Mills Gap from a Finite-Volume Bound**
+**Proof of the Yang–Mills Gap from a Finite-Volume Bound**
 
 ## Authors
 
@@ -28,8 +28,7 @@ Lean 4 and Mathlib formalization for the paper
   ORCID [0000-0002-6148-1421](https://orcid.org/0000-0002-6148-1421).
 
 This repository accompanies the version of Preprints 202611.1282 that follows
-submission 246499 (accepted 3 December 2026). Earlier version: version 3,
-doi:[10.20944/preprints202611.1282.v3](https://doi.org/10.20944/preprints202611.1282.v3).
+version 3, doi:[10.20944/preprints202611.1282.v3](https://doi.org/10.20944/preprints202611.1282.v3).
 
 ## What the paper proves
 
@@ -379,7 +378,7 @@ the research workspace of Deep Bhattacharjee, and its construction engine
 @misc{Bhattacharjee2026YangMills,
   author       = {Bhattacharjee, Deep and Bhattacharya, Ushashi and Lockwood, James Montgomery
                   and Romanov, Tristan and Sessford, Ikailo John and Singha Roy, Sanjeevan},
-  title        = {The {Yang--Mills} Gap from a Finite-Volume Bound},
+  title        = {Proof of the {Yang--Mills} Gap from a Finite-Volume Bound},
   year         = {2026},
   note         = {Preprint},
   url          = {https://github.com/anaxia-research/4Y-M}
