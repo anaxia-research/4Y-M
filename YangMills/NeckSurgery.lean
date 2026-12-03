@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Bhattacharjee's neck surgery
 
-Appendix S of the paper, Lemma S.7, Proposition S.8 and Corollary S.9. A far linked support whose
+Appendix S of the paper, Lemmas S.7, S.10 and S.11, Propositions S.8 and S.12, Corollaries S.9 and S.13. A far linked support whose
 two meeting points are separated by a unit-square neck at a free slab is cut at the neck and capped
 by one plaquette on each side; the two sides are components with one meeting point each, and
 `w(K) = (t²/4) w(K_L) w(K_R)`. Summing over the necks, with the bound of the paper for the components
@@ -75,6 +75,76 @@ theorem far_necks : (0.0060871 : ℝ) * (4 * 70.9 * 2 + 12) * (2.29196e-3) ^ 2 <
 
 /-- Corollary S.9: the budget `3/200` holds with `3.73·10⁻³` left for the rest. -/
 theorem neck_budget : (8.0017e-3 : ℝ) + 3.24748e-3 + 1.86e-5 + 3.73e-3 < 3 / 200 := by
+  norm_num
+
+/-- Lemma S.10: a thin cap `D` (one plaquette, or two with one common edge) has a boundary loop of
+`|S| = 2|D| + 2` links and `|D| - 1` interior links, so the neck adds `|S| - 2(|D| - 1) = 4` links. -/
+theorem thin_cap_links (S D : ℤ) (hS : S = 2 * D + 2) : S - 2 * (D - 1) = 4 := by
+  omega
+
+/-- Lemma S.11: two tubes cut at once give `w(K) ≤ (t²/4)² ∏ w(P)`; the identity behind it. -/
+theorem weight_ratio_two (t : ℝ) (nL nR : ℕ) (χL χR : ℤ) :
+    t ^ (nL + nR + 4) * (2 : ℝ) ^ (χL + χR - 4) =
+      (t ^ 2 / 4) ^ 2 * (t ^ nL * (2 : ℝ) ^ χL) * (t ^ nR * (2 : ℝ) ^ χR) := by
+  have h2 : (2 : ℝ) ≠ 0 := by norm_num
+  rw [zpow_sub₀ h2, zpow_add₀ h2, pow_add, pow_add]
+  have h16 : (2 : ℝ) ^ (4 : ℤ) = 16 := by norm_num
+  rw [h16]
+  ring
+
+/-- The Euler count across a double neck: same vertices, eight more edges, four more faces. -/
+theorem euler_two_tubes (V VL VR E EL ER F FL FR : ℤ) (hV : V = VL + VR) (hE : E = EL + ER + 8)
+    (hF : F = FL + FR + 4) : V - E + F = (VL - EL + FL) + (VR - ER + FR) - 4 := by
+  omega
+
+/-- The squared size factor: `n² e^(-δn) ≤ (2/(eδ))²`. -/
+theorem size_factor_sq {δ : ℝ} (hδ : 0 < δ) (n : ℕ) :
+    (n : ℝ) ^ 2 * Real.exp (-(δ * n)) ≤ (2 / (Real.exp 1 * δ)) ^ 2 := by
+  have h := size_factor (half_pos hδ) n
+  have hnn : 0 ≤ (n : ℝ) * Real.exp (-(δ / 2 * n)) := by positivity
+  have hsq := mul_le_mul h h hnn (le_trans hnn h)
+  have he : (n : ℝ) ^ 2 * Real.exp (-(δ * n)) =
+      ((n : ℝ) * Real.exp (-(δ / 2 * n))) * ((n : ℝ) * Real.exp (-(δ / 2 * n))) := by
+    have hx : -(δ * (n : ℝ)) = -(δ / 2 * n) + -(δ / 2 * n) := by ring
+    rw [hx, Real.exp_add]
+    ring
+  have h2 : 1 / (Real.exp 1 * (δ / 2)) = 2 / (Real.exp 1 * δ) := by
+    have he1 : Real.exp 1 ≠ 0 := (Real.exp_pos 1).ne'
+    have hd : δ ≠ 0 := hδ.ne'
+    field_simp
+    try ring
+  rw [he, pow_two, ← h2]
+  exact hsq
+
+/-- With `δ = 13/2500 - 10⁻⁵`, the squared size factor is below `20108`. -/
+theorem size_sq_bound : (2 / (Real.exp 1 * (13 / 2500 - 1 / 100000))) ^ 2 < 20108 := by
+  have h := size_bound
+  have hpos : 0 < 1 / (Real.exp 1 * (13 / 2500 - 1 / 100000)) :=
+    div_pos one_pos (mul_pos (Real.exp_pos 1) (by norm_num))
+  have e2 : 2 / (Real.exp 1 * (13 / 2500 - 1 / 100000)) =
+      2 * (1 / (Real.exp 1 * (13 / 2500 - 1 / 100000))) := by ring
+  rw [e2]
+  nlinarith
+
+/-- Proposition S.12(a): `13` thin caps through a plaquette and `120` through a vertex give
+`c₀ (2·4·13·70.9 + 120) Φ₁² < 2.40·10⁻⁴`. -/
+theorem thin_necks : (0.0060871 : ℝ) * (2 * 4 * 13 * 70.9 + 120) * (2.29196e-3) ^ 2 < 2.40e-4 := by
+  norm_num
+
+/-- Proposition S.12(b): with `T₁ = c₀²·4·20108·Φ₁²`, `T₂ = c₀²·12·70.9·Φ₁²`,
+`T₃ = c₀²·4·70.9²·Φ₁²Φ₀` and `Φ₀ = 6.8978198·10⁻³`, the double necks give
+`2T₁ + T₂ + 2(2T₃ + T₁Φ₀ + 2T₂Φ₀) < 3.2·10⁻⁵`. -/
+theorem double_necks :
+    let c := (0.0060871 : ℝ) ^ 2
+    let f := (2.29196e-3 : ℝ) ^ 2
+    let p := (6.8978198e-3 : ℝ)
+    2 * (c * 4 * 20108 * f) + c * 12 * 70.9 * f +
+      2 * (2 * (c * 4 * 70.9 ^ 2 * f * p) + c * 4 * 20108 * f * p + 2 * (c * 12 * 70.9 * f * p)) <
+      3.2e-5 := by
+  norm_num
+
+/-- Corollary S.13: the budget `3/200` holds with `3.47·10⁻³` left for the rest. -/
+theorem thin_budget : (8.0017e-3 : ℝ) + 3.24748e-3 + 2.40e-4 + 3.2e-5 + 3.47e-3 < 3 / 200 := by
   norm_num
 
 end YangMills.NeckSurgery
