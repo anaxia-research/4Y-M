@@ -69,6 +69,7 @@ import YangMills.ThreeSheets
 import YangMills.MeetingPoint
 import YangMills.Mirror
 import YangMills.FenceFlow
+import YangMills.NeckSurgery
 import YangMills.AllMeet
 import YangMills.PartialStarClosure
 import YangMills.MeetingNodes
