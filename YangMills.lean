@@ -68,6 +68,7 @@ import YangMills.SeamPay
 import YangMills.ThreeSheets
 import YangMills.MeetingPoint
 import YangMills.Mirror
+import YangMills.FenceFlow
 import YangMills.AllMeet
 import YangMills.PartialStarClosure
 import YangMills.MeetingNodes
