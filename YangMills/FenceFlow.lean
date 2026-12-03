@@ -199,7 +199,7 @@ theorem dent_rule [DecidableEq L] (A : L → Finset P) (B : Finset P) (p : P) (h
       have e2 : (({p, q l} : Finset P) ∩ B).Nonempty ∧ ¬ ({p, q l} : Finset P) ⊆ B :=
         ⟨⟨q l, mem_inter.2 ⟨mem_insert_of_mem (mem_singleton_self _), hqB⟩⟩,
           fun h => hp (h (mem_insert_self _ _))⟩
-      rw [if_neg e1, if_pos e2, if_pos (⟨hl, hqB⟩ : l ∈ Lp ∧ q l ∈ B), if_pos hl]
+      rw [if_neg e1, if_pos e2, if_pos (⟨hl, hqB⟩ : l ∈ Lp ∧ q l ∈ B), if_pos hl] <;> norm_num
     · have e3 : (({p, q l} : Finset P) ∩ insert p B).Nonempty ∧
           ¬ ({p, q l} : Finset P) ⊆ insert p B := by
         refine ⟨⟨p, mem_inter.2 ⟨mem_insert_self _ _, mem_insert_self _ _⟩⟩, fun h => ?_⟩
@@ -214,7 +214,7 @@ theorem dent_rule [DecidableEq L] (A : L → Finset P) (B : Finset P) (p : P) (h
         rcases hx with ⟨rfl | rfl, hxB⟩
         · exact hp hxB
         · exact hqB hxB
-      rw [if_pos e3, if_neg (fun h : l ∈ Lp ∧ q l ∈ B => hqB h.2), if_neg e4, if_pos hl]
+      rw [if_pos e3, if_neg (fun h : l ∈ Lp ∧ q l ∈ B => hqB h.2), if_neg e4, if_pos hl] <;> norm_num
   · have hpl := hout l hl
     have hN : (A l ∩ insert p B).Nonempty ↔ (A l ∩ B).Nonempty := by
       constructor
@@ -239,8 +239,8 @@ theorem dent_rule [DecidableEq L] (A : L → Finset P) (B : Finset P) (p : P) (h
     have hc := and_congr hN (not_congr hS)
     rw [if_neg (fun h : l ∈ Lp ∧ q l ∈ B => hl h.1), if_neg hl]
     by_cases hc2 : (A l ∩ B).Nonempty ∧ ¬ A l ⊆ B
-    · rw [if_pos (hc.2 hc2), if_pos hc2]
-    · rw [if_neg (fun h => hc2 (hc.1 h)), if_neg hc2]
+    · rw [if_pos (hc.2 hc2), if_pos hc2] <;> norm_num
+    · rw [if_neg (fun h => hc2 (hc.1 h)), if_neg hc2] <;> norm_num
 
 /-- Lemma S.5(iii) for a plaquette of the lattice, which has four links: the fence changes by
 `4 - 2k`. -/
