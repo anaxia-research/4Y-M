@@ -58,7 +58,45 @@ theorem fence_ind_submod (a B B' : Finset P) :
   have hCu1 : a ⊆ B → a ⊆ B ∪ B' := fun h _ hx => mem_union_left _ (h hx)
   have hCu2 : a ⊆ B' → a ⊆ B ∪ B' := fun h _ hx => mem_union_right _ (h hx)
   have hCi : a ⊆ B ∩ B' ↔ a ⊆ B ∧ a ⊆ B' := subset_inter_iff
-  split_ifs <;> first | omega | (exfalso; tauto)
+  have key1 : (a ∩ (B ∩ B')).Nonempty ∧ ¬ a ⊆ B ∩ B' →
+      ((a ∩ B).Nonempty ∧ ¬ a ⊆ B) ∨ ((a ∩ B').Nonempty ∧ ¬ a ⊆ B') := by
+    rintro ⟨hn, hc⟩
+    obtain ⟨n1, n2⟩ := hNi hn
+    by_cases h1 : a ⊆ B
+    · exact Or.inr ⟨n2, fun h2 => hc (hCi.2 ⟨h1, h2⟩)⟩
+    · exact Or.inl ⟨n1, h1⟩
+  have key2 : (a ∩ (B ∪ B')).Nonempty ∧ ¬ a ⊆ B ∪ B' →
+      ((a ∩ B).Nonempty ∧ ¬ a ⊆ B) ∨ ((a ∩ B').Nonempty ∧ ¬ a ⊆ B') := by
+    rintro ⟨hn, hc⟩
+    rcases hNu hn with n1 | n2
+    · exact Or.inl ⟨n1, fun h => hc (hCu1 h)⟩
+    · exact Or.inr ⟨n2, fun h => hc (hCu2 h)⟩
+  have key3 : (a ∩ (B ∪ B')).Nonempty ∧ ¬ a ⊆ B ∪ B' →
+      (a ∩ (B ∩ B')).Nonempty ∧ ¬ a ⊆ B ∩ B' →
+      ((a ∩ B).Nonempty ∧ ¬ a ⊆ B) ∧ ((a ∩ B').Nonempty ∧ ¬ a ⊆ B') := by
+    rintro ⟨-, hc⟩ ⟨hn, -⟩
+    obtain ⟨n1, n2⟩ := hNi hn
+    exact ⟨⟨n1, fun h => hc (hCu1 h)⟩, ⟨n2, fun h => hc (hCu2 h)⟩⟩
+  by_cases hu : (a ∩ (B ∪ B')).Nonempty ∧ ¬ a ⊆ B ∪ B'
+  · by_cases hi : (a ∩ (B ∩ B')).Nonempty ∧ ¬ a ⊆ B ∩ B'
+    · obtain ⟨hb, hb'⟩ := key3 hu hi
+      rw [if_pos hu, if_pos hi, if_pos hb, if_pos hb']
+    · rw [if_pos hu, if_neg hi]
+      rcases key2 hu with hb | hb'
+      · rw [if_pos hb]
+        split_ifs <;> omega
+      · rw [if_pos hb']
+        split_ifs <;> omega
+  · rw [if_neg hu]
+    by_cases hi : (a ∩ (B ∩ B')).Nonempty ∧ ¬ a ⊆ B ∩ B'
+    · rw [if_pos hi]
+      rcases key1 hi with hb | hb'
+      · rw [if_pos hb]
+        split_ifs <;> omega
+      · rw [if_pos hb']
+        split_ifs <;> omega
+    · rw [if_neg hi]
+      split_ifs <;> omega
 
 /-- Lemma S.5(i) for the fence: `|F(B ∪ B')| + |F(B ∩ B')| ≤ |F(B)| + |F(B')|`. -/
 theorem fence_submodular (A : L → Finset P) (B B' : Finset P) :
@@ -128,21 +166,22 @@ theorem exists_block {α β : ℝ} (hα : 0 ≤ α) (A : L → Finset P) {C0 γ 
   set M := I.filter (fun S => IsBest α β A C0 γ S) with hM
   have hMne : M.Nonempty := ⟨S0, mem_filter.2 ⟨hS0, hS0best⟩⟩
   refine ⟨M.inf' hMne id, ?_, fun B hB => ?_⟩
-  · refine inf'_induction hMne (p := fun S => IsBest α β A C0 γ S)
-      (fun a ha b hb => ?_) (fun b hb => (mem_filter.1 hb).2)
-    simpa only [inf_eq_inter] using best_inter hα ha hb
+  · exact inf'_mem {S : Finset P | IsBest α β A C0 γ S}
+      (fun x hx y hy => by simpa only [inf_eq_inter, Set.mem_setOf_eq] using best_inter hα hx hy)
+      M hMne id (fun b hb => (mem_filter.1 hb).2)
   · exact inf'_le id (mem_filter.2 ⟨memI B hB.1 hB.2.1, hB⟩)
 
 /-- Lemma S.5(iii), the dent rule. Let `p ∉ B`, let `Lp` be the links of `p`, each carrying exactly
 the two plaquettes `p` and `q l ≠ p`, and suppose `p` lies at no other link. Then adding `p` to `B`
 removes from the fence the `k` links of `p` whose other plaquette lies in `B` and adds the others:
 `|F(B ∪ {p})| + 2k = |F(B)| + |Lp|`. -/
-theorem dent_rule (A : L → Finset P) (B : Finset P) (p : P) (hp : p ∉ B) (Lp : Finset L)
+theorem dent_rule [DecidableEq L] (A : L → Finset P) (B : Finset P) (p : P) (hp : p ∉ B) (Lp : Finset L)
     (q : L → P) (hA : ∀ l ∈ Lp, A l = {p, q l}) (hq : ∀ l ∈ Lp, q l ≠ p)
     (hout : ∀ l, l ∉ Lp → p ∉ A l) :
     (fence A (insert p B)).card + 2 * (univ.filter fun l => l ∈ Lp ∧ q l ∈ B).card =
       (fence A B).card + (univ.filter fun l => l ∈ Lp).card := by
-  simp only [fence, card_filter, mul_sum, ← sum_add_distrib]
+  simp only [fence, card_filter]
+  rw [mul_sum, ← sum_add_distrib, ← sum_add_distrib]
   refine sum_congr rfl fun l _ => ?_
   by_cases hl : l ∈ Lp
   · have hql := hq l hl
@@ -205,7 +244,7 @@ theorem dent_rule (A : L → Finset P) (B : Finset P) (p : P) (hp : p ∉ B) (Lp
 
 /-- Lemma S.5(iii) for a plaquette of the lattice, which has four links: the fence changes by
 `4 - 2k`. -/
-theorem dent_rule_four (A : L → Finset P) (B : Finset P) (p : P) (hp : p ∉ B) (Lp : Finset L)
+theorem dent_rule_four [DecidableEq L] (A : L → Finset P) (B : Finset P) (p : P) (hp : p ∉ B) (Lp : Finset L)
     (q : L → P) (hA : ∀ l ∈ Lp, A l = {p, q l}) (hq : ∀ l ∈ Lp, q l ≠ p)
     (hout : ∀ l, l ∉ Lp → p ∉ A l) (h4 : (univ.filter fun l => l ∈ Lp).card = 4) :
     ((fence A (insert p B)).card : ℤ) - (fence A B).card =
