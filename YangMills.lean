@@ -77,6 +77,7 @@ import YangMills.MeetingNodes
 import YangMills.JunctionSplit
 import YangMills.LongBaseBox
 import YangMills.NearPairs
+import YangMills.ShorterStrip
 import YangMills.OrbitLimits
 import YangMills.AllGroups
 import YangMills.ClosureConjecture
