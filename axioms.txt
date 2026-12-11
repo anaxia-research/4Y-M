@@ -1,4 +1,4 @@
-2594 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+2623 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'YangMills.nogo_no_gapped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.limit_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.holleyStroock_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -535,3 +535,31 @@
 'YangMills.ClosureConjecture.free_tail_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.ClosureConjecture.twisted_free_energy_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.ClosureConjecture.z2_no_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CornerCharge.subgraph_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CornerCharge.charge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CornerCharge.corner_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CornerCharge.corner_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CornerCharge.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Colouring.colour_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Colouring.loop_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Colouring.loop_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Colouring.spread_counts' does not depend on any axioms
+'YangMills.Bridge.subtree_counts' does not depend on any axioms
+'YangMills.Bridge.corner_graph_counts' depends on axioms: [propext]
+'YangMills.Bridge.charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bridge.neck_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bridge.along_link' does not depend on any axioms
+'YangMills.Bridge.fat_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bridge.fat_caps_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bridge.count_neck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bridge.far_prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bridge.pos_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CapLedger.y_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CapLedger.y_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CapLedger.subtrees' does not depend on any axioms
+'YangMills.CapLedger.subtrees_lagrange' does not depend on any axioms
+'YangMills.CapLedger.flat_densities' does not depend on any axioms
+'YangMills.CapLedger.staircases' depends on axioms: [propext]
+'YangMills.CapLedger.bumped_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CapLedger.ledger_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.CapLedger.items_iv' depends on axioms: [propext, Classical.choice, Quot.sound]

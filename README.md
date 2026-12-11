@@ -130,7 +130,7 @@ and threshold of the main theorems is proved here from its definition.
 | Theorems and lemmas | 1515 |
 | Definitions | 390 |
 | Lines | about 19,100 |
-| Theorems audited | 2,594 (all declarations in the `YangMills` namespace, including auxiliary ones) |
+| Theorems audited | 2,623 (all declarations in the `YangMills` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.33.0, Mathlib `v4.33.0` |
 
