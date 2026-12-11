@@ -81,3 +81,7 @@ import YangMills.ShorterStrip
 import YangMills.OrbitLimits
 import YangMills.AllGroups
 import YangMills.ClosureConjecture
+import YangMills.CornerCharge
+import YangMills.Colouring
+import YangMills.Bridge
+import YangMills.CapLedger
