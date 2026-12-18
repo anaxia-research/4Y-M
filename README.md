@@ -415,7 +415,7 @@ the research workspace of Deep Bhattacharjee, and its construction engine
 @misc{Bhattacharjee2026YangMills,
   author       = {Bhattacharjee, Deep and Bhattacharya, Ushashi and Lockwood, James Montgomery
                   and Romanov, Tristan and Sessford, Ikailo John and Singha Roy, Sanjeevan},
-  title        = {Proof of the {Yang--Mills} Mass Gap from a Finite-Volume Bound},
+  title        = {Proof of the {Yang--Mills} Mass Gap from Finite Tori},
   year         = {2026},
   note         = {Preprint},
   url          = {https://github.com/anaxia-research/4Y-M}
