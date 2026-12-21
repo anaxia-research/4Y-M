@@ -27,7 +27,7 @@ Lean 4 and Mathlib formalization for the paper
   sanjeevan9905@gmail.com.
   ORCID [0000-0002-6148-1421](https://orcid.org/0000-0002-6148-1421).
 
-This repository accompanies version 5 of Preprints 202611.1282 (18 December 2026).
+This repository accompanies version 5 of Preprints 202611.1282 (21 December 2026).
 Version 4, doi:[10.20944/preprints202611.1282.v4](https://doi.org/10.20944/preprints202611.1282.v4),
 was titled *Proof of the Yang–Mills Mass Gap from a Finite-Volume Bound*.
 
@@ -36,7 +36,7 @@ was titled *Proof of the Yang–Mills Mass Gap from a Finite-Volume Bound*.
 | Statement | Status |
 |---|---|
 | Mass gap Δ = t₀⁻¹ log(63/32) for four-dimensional SU(2) Yang–Mills theory in every Wightman continuum limit along the asymptotic-freedom tuning (one loop, or two loops with the log log N term), given one bound (P) on the pressure of one box of fixed physical size, uniform in the lattice spacing | proved from (P) |
-| Constructions on symmetric tori (Section 13.3): a construction of the continuum theory from Wilson's lattice theory on symmetric tori, such as the OpenAI formal development, gives the limit of the smears along subsequences once its insertions are translation covariant and reflection symmetric (Proposition 13.14); with the one-cube datum along its tuning the unselected limit has a unique vacuum and the gap Δ, and if the phases are Wightman theories they all coincide with it, so every phase theory, the selected one included, has a unique vacuum and the gap Δ (Theorem 13.15, Corollary 13.17) | proved in the paper; the datum along the tuning enters as a hypothesis |
+| Constructions on symmetric tori (Section 13.3): a construction of the continuum theory from Wilson's lattice theory on symmetric tori, such as the OpenAI formal development, gives the limit of the smears along subsequences once its insertions are translation covariant and reflection symmetric (Proposition 13.14); with the one-cube datum along its tuning the unselected limit has a unique vacuum and the gap Δ, and if the phases are Wightman theories they all coincide with it, so every phase theory, the selected one included, has a unique vacuum and the gap Δ (Theorem 13.15, Corollary 13.17) | proved in the paper; the datum along the tuning enters as an input |
 | The box certificate: pressure bound X(1012; b) ≤ x* on the 2024³ × 1012 lattice for 0 ≤ b ≤ 1/3 | proved (exact arithmetic, `StarCert.lean`) |
 | One-box reduction: the box certificate and the endpoint condition give the pressure bound on the large box, and a gap bound for it | proved (`OneBox.lean`) |
 | Rung count: the two-loop asymptotic-freedom tuning β_N = c₁ log N + c₁γ log log N + O(1), γ = 51/121, meets the size bound of the one-box reduction through the scale function ℓ(β) = β/c₁ − γ log(1 + β/4) | proved (`Tuning.lean`) |
