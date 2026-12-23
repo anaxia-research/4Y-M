@@ -2,7 +2,7 @@
 
 Lean 4 and Mathlib formalization for the paper
 
-**Proof of the Yang–Mills Mass Gap from Finite Tori**
+**The Yang–Mills Mass Gap at One Physical Scale**
 
 ## Authors
 
@@ -34,7 +34,8 @@ Lean 4 and Mathlib formalization for the paper
   Tori*, Preprints 202611.1282, version 5 (posted 23 December 2026).
   doi:[10.20944/preprints202611.1282.v5](https://doi.org/10.20944/preprints202611.1282.v5),
   [preprints.org/manuscript/202611.1282/v5](https://www.preprints.org/manuscript/202611.1282/v5).
-  This repository accompanies it.
+  This repository accompanies it. The revision that follows version 5 carries the
+  title *The Yang–Mills Mass Gap at One Physical Scale*.
 - **Riemann hypothesis.** D. Bhattacharjee and U. Bhattacharya, *Proof of the
   Grand Riemann Hypothesis and the Conjectures That Follow*, Preprints
   202606.1350, version 10 (posted 23 December 2026).
@@ -486,7 +487,7 @@ the research workspace of Deep Bhattacharjee, and its construction engine
 @misc{Bhattacharjee2026YangMills,
   author       = {Bhattacharjee, Deep and Bhattacharya, Ushashi and Lockwood, James Montgomery
                   and Romanov, Tristan and Sessford, Ikailo John and Singha Roy, Sanjeevan},
-  title        = {Proof of the {Yang--Mills} Mass Gap from Finite Tori},
+  title        = {The {Yang--Mills} Mass Gap at One Physical Scale},
   year         = {2026},
   note         = {Preprint},
   url          = {https://github.com/anaxia-research/4Y-M}
