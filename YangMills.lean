@@ -89,3 +89,4 @@ import YangMills.GlobalScales
 import YangMills.StarSources
 import YangMills.MetricObstruction
 import YangMills.ZeroFreeCells
+import YangMills.StarDecimation
