@@ -85,3 +85,7 @@ import YangMills.CornerCharge
 import YangMills.Colouring
 import YangMills.Bridge
 import YangMills.CapLedger
+import YangMills.GlobalScales
+import YangMills.StarSources
+import YangMills.MetricObstruction
+import YangMills.ZeroFreeCells
