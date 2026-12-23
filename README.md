@@ -41,8 +41,7 @@ Lean 4 and Mathlib formalization for the paper
   doi:[10.20944/preprints202606.1350.v10](https://doi.org/10.20944/preprints202606.1350.v10),
   [preprints.org/manuscript/202606.1350/v10](https://www.preprints.org/manuscript/202606.1350/v10).
 
-The two new DOIs take a short time to
-activate after posting; the preprints.org links work at once.
+The two new DOIs take a short time to activate after posting.
 Version 4 of the Yang–Mills paper,
 doi:[10.20944/preprints202611.1282.v4](https://doi.org/10.20944/preprints202611.1282.v4),
 was titled *Proof of the Yang–Mills Mass Gap from a Finite-Volume Bound*.
@@ -133,6 +132,33 @@ was titled *Proof of the Yang–Mills Mass Gap from a Finite-Volume Bound*.
 | The closure conjecture beyond beta_W = 0.3626, with any base box, in particular across the crossover | conjectured (Conjecture R.3) |
 
 [![Lean](https://github.com/anaxia-research/4Y-M/actions/workflows/lean.yml/badge.svg)](https://github.com/anaxia-research/4Y-M/actions/workflows/lean.yml)
+
+## Bhattacharjee's constructions
+
+The next version of the paper adds Bhattacharjee's strong chart and Bhattacharjee's closure theorem: the one-cube datum and the finite-torus inequality uniformly in the volume up to β_W = 0.4507, the lattice gap uniformly in the volume up to β_W = 0.4735, a zero-free complex neighbourhood of [−0.4507, 0.4507] for every torus partition function, and the closure theorem, which carries the gap and the inequality to every larger coupling under one condition on the rate at which the energy levels fall. The parts of these constructions that are formalised here are listed below; the rest is proved in the paper.
+
+The modules in `YangMills/Bhattacharjee/` formalise the finite, combinatorial, algebraic and
+elementary-analytic parts of Deep Bhattacharjee's new constructions. The spectral theory, the
+Bessel-function enclosures and the probabilistic estimates around them are proved in the paper and
+enter the Lean statements only as hypotheses on abstract functions.
+
+| Construction | What is formalised |
+|---|---|
+| Bhattacharjee's closure theorem, part (i): tangent and integral are equivalent | for `g` continuous on `[a, c]`, differentiable on `(a, c)` with integrable derivative, and `κ` integrable, `g' ≥ −κ` almost everywhere iff `g(b) − g(b′) ≤ ∫_b^{b′} κ` for all `a ≤ b ≤ b′ ≤ c`; `e^Λ m` nondecreasing iff the integral bound; `m(β) ≥ m(β_S) e^{−Λ(β)}`; order statistics of nondecreasing functions are nondecreasing (`Closure.lean`); the branches of the levels and the crossings are in the paper |
+| Bhattacharjee's closure theorem, part (iii): the rungs | the rung count `N(β) = max{1, ⌈Λ(β)/log 2⌉}` and rungs `β_N = β_S < … < β_0 = β` with `Λ(β_k) − Λ(β_{k+1}) ≤ log 2`; the duration `d_N = ⌈2(N log 27 + log 128)/log(63/32)⌉`, the least integer with `27^N u^{d_N/2}/64 ≤ 1/8192`, with `d_1, …, d_6, d_10 = 25, 34, 44, 54, 63, 73, 112`; the chaining `X(2^N d_N T_S; β) < 1/8192` from the rung inequalities and the strong end (`Closure.lean`) |
+| Bhattacharjee's characteristic tradeoff | for finitely many levels, `m′ ≥ e^{−η} m` gives `X_{s,b′}(t) ≤ X_{s,b}(e^{−η} t)` and, for `η ≤ log 2`, `X_{s,b′}(2T) ≤ X_{s,b}(T)` (`Closure.lean`); the factor 27 of convex elongation is in the paper |
+| Bhattacharjee's end-term clutch | the identity `Σ_{k<N} δ_k = X_top − X_bot` for every function `X` and every chain of couplings, and `u^{13/2}/64 < 1/4160` (`Closure.lean`) |
+| Bhattacharjee's electric level cutoff | on a spatial torus with all sides at least 4, a nonempty set of links in which no site meets exactly one link has at least 4 links (no closed loop of 2 or 3 links), so a nonzero gauge-invariant label has electric level at least `4ε₂` (`Electric.lean`); the Gauss law itself and the Bessel-ratio bounds are in the paper |
+| Bhattacharjee's 24-cell max-cut identity | the 24 roots of `D₄`; the neighbourhood graph `Γ` is 8-regular, has independence number 8, and the frames `F₁, F₂, F₃` are its only independent 8-sets; `Σₓ m(x) = 8|V| + T_mono/2` on the star graph of `D₄/LZ⁴` for every even `L ≥ 4` and every decimation pattern (and in ordered form for every finite abelian group); without monochromatic triangles every site sees a frame (`MaxCut.lean`) |
+| Bhattacharjee's corner-overlap bound | `δ(v) + s(v) = 24 − Δ(W_v) ≥ 18` for every set of corners of a kept star; `δ = 0` forces a link with six strong corners and `s ≥ 18`; `δ = 12`, `s = 8` for the half decimation (`MaxCut.lean`) |
+| Bhattacharjee's tilted-marginal leakage bound | every solution `y` of `(I − cA₇^{(a)})y = e_b` has `1ᵀy = (1 + c)/(1 − 4c − 6c²)`, for every adjacent pair (existence of the solution is not formalised), so `γ = c(1 + c)/(1 − 4c − 6c²)`; `2γ < 1` for `0 ≤ β_W ≤ 0.5615`, `2γ > 1` at `0.5616`, `13γ/4 > 1` at `0.4787`; the radius condition, its failure at `r − 1`, `BP(n, ϖ)` and the gap for the rows `0.4735`, `0.4787`, `1/2`, `0.55` of the transfer table (`Transfer.lean`); the leakage bound and the transfer theorem are in the paper |
+| Rows of the block Poincaré inequality up to `β_W = 0.4735` (with Bhattacharjee's tangent-map transport) | the four rows `(47/100, 1/25, 43)`, `(59/125, 1/50, 45)`, `(473/1000, 9/1000, 47)`, `(947/2000, 3/10⁴, 56)`: `13γ/4 < 1`, `M_r`, `S_r`, the radius condition and its failure at `r − 1`, `BP(90, 3.04·10⁻¹⁰)`, …, `BP(116, 8.28·10⁻¹³)` and the gaps (`Transfer.lean`); the row sums of the star condition are computed in the supplementary files |
+
+## Closure map
+
+![Closure map of the paper](figures/closure_map_repo.png)
+
+The closure map draws every labelled result of the paper as a vertex and every reference from a statement or proof to another result as a branch, read off the LaTeX source; the bright trunk runs from the mass gap from one inequality between two finite tori through Bhattacharjee's closure theorem, the strong end, the lattice gap up to β_W = 0.4735, and the one-cube datum and zero-free region up to β_W = 0.4507 down to the foundations. The ringed closure points are named at the side, magenta when the statement assumes no named condition and cyan when it assumes one, such as the level condition (L_κ).
 
 ## Overview
 
@@ -409,6 +435,11 @@ YangMills/
   MetricObstruction.lean    the metric obstruction: β⋆/(1 − β⋆²/4) = 0.37307…
   ZeroFreeCells.lean        D₄ ball counts and the exact cell conditions along [0, 109/300]
   StarDecimation.lean       the four quarters of the even stars, the constants of the star decimation
+  Bhattacharjee/
+    Closure.lean            Bhattacharjee's closure theorem: tangent ⇔ integral, the rungs, the tradeoff, the clutch
+    MaxCut.lean             Bhattacharjee's 24-cell max-cut identity and corner-overlap bound
+    Transfer.lean           Bhattacharjee's tilted-marginal leakage bound: 2γ < 1, the transfer rows
+    Electric.lean           Bhattacharjee's electric level cutoff: no closed loop of 2 or 3 links
   StrongCoupling/
     Thresholds.lean         Dobrushin threshold at the sharp quarter
     ZonalBound.lean         zonal half of the sharp quarter
@@ -434,6 +465,7 @@ YangMills/
 YangMills.lean              root import
 Axioms.lean                 axiom audit and #print axioms
 axioms.txt                  output of Axioms.lean
+figures/closure_map_repo.png the closure map of the paper
 .github/workflows/lean.yml  build and audit on every push
 ```
 

@@ -90,3 +90,7 @@ import YangMills.StarSources
 import YangMills.MetricObstruction
 import YangMills.ZeroFreeCells
 import YangMills.StarDecimation
+import YangMills.Bhattacharjee.Closure
+import YangMills.Bhattacharjee.MaxCut
+import YangMills.Bhattacharjee.Transfer
+import YangMills.Bhattacharjee.Electric
