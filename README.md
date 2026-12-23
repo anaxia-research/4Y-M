@@ -27,8 +27,24 @@ Lean 4 and Mathlib formalization for the paper
   sanjeevan9905@gmail.com.
   ORCID [0000-0002-6148-1421](https://orcid.org/0000-0002-6148-1421).
 
-This repository accompanies version 5 of Preprints 202611.1282 (21 December 2026).
-Version 4, doi:[10.20944/preprints202611.1282.v4](https://doi.org/10.20944/preprints202611.1282.v4),
+## Papers
+
+- **Yang–Mills.** D. Bhattacharjee, U. Bhattacharya, J. M. Lockwood, T. Romanov,
+  I. J. Sessford and S. Singha Roy, *Proof of the Yang–Mills Mass Gap from Finite
+  Tori*, Preprints 202611.1282, version 5 (posted 23 December 2026).
+  doi:[10.20944/preprints202611.1282.v5](https://doi.org/10.20944/preprints202611.1282.v5),
+  [preprints.org/manuscript/202611.1282/v5](https://www.preprints.org/manuscript/202611.1282/v5).
+  This repository accompanies it.
+- **Riemann hypothesis.** D. Bhattacharjee and U. Bhattacharya, *Proof of the
+  Grand Riemann Hypothesis and the Conjectures That Follow*, Preprints
+  202606.1350, version 10 (posted 23 December 2026).
+  doi:[10.20944/preprints202606.1350.v10](https://doi.org/10.20944/preprints202606.1350.v10),
+  [preprints.org/manuscript/202606.1350/v10](https://www.preprints.org/manuscript/202606.1350/v10).
+
+The two new DOIs take a short time to
+activate after posting; the preprints.org links work at once.
+Version 4 of the Yang–Mills paper,
+doi:[10.20944/preprints202611.1282.v4](https://doi.org/10.20944/preprints202611.1282.v4),
 was titled *Proof of the Yang–Mills Mass Gap from a Finite-Volume Bound*.
 
 ## What the paper proves
