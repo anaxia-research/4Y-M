@@ -42,7 +42,25 @@ Lean 4 and Mathlib formalization for the paper
   doi:[10.20944/preprints202606.1350.v10](https://doi.org/10.20944/preprints202606.1350.v10),
   [preprints.org/manuscript/202606.1350/v10](https://www.preprints.org/manuscript/202606.1350/v10).
 
-The two new DOIs take a short time to activate after posting.
+- **Quantum gravity (Cartan and non-Cartan sectors).** S. Singha Roy, R. Sadhu,
+  D. Bhattacharjee, P. Samal, P. Nandi, S. N. Thakur and U. Bhattacharya,
+  *Quantization of Gravity at Finite Newton Constant*, Preprints 202508.0407,
+  version 5 (posted 24 December 2026).
+  doi:[10.20944/preprints202508.0407.v5](https://doi.org/10.20944/preprints202508.0407.v5),
+  [preprints.org/manuscript/202508.0407/v5](https://www.preprints.org/manuscript/202508.0407/v5).
+- **Chronology protection.** D. Bhattacharjee, S. Singha Roy and P. Samal,
+  *The Chronology Protection Conjecture Is False*, Preprints 202507.1598,
+  version 4 (posted 18 December 2026).
+  doi:[10.20944/preprints202507.1598.v4](https://doi.org/10.20944/preprints202507.1598.v4),
+  [preprints.org/manuscript/202507.1598/v4](https://www.preprints.org/manuscript/202507.1598/v4).
+- **Time travel.** D. Bhattacharjee, *Time Travel Is Possible in 3+1 Dimensions
+  Without Exotic Matter*, Preprints 202104.0277, version 3 (posted 22 December 2026).
+  doi:[10.20944/preprints202104.0277.v3](https://doi.org/10.20944/preprints202104.0277.v3),
+  [preprints.org/manuscript/202104.0277/v3](https://www.preprints.org/manuscript/202104.0277/v3).
+
+The gravity and chronology papers supply the pictures behind the disc
+covering of the coupling plane (Cartan and non-Cartan sectors, the spider
+clutch and the Ford–Roman energy tradeoff) used in the next revision.
 Version 4 of the Yang–Mills paper,
 doi:[10.20944/preprints202611.1282.v4](https://doi.org/10.20944/preprints202611.1282.v4),
 was titled *Proof of the Yang–Mills Mass Gap from a Finite-Volume Bound*.
