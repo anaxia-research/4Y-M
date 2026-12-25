@@ -95,3 +95,4 @@ import YangMills.Bhattacharjee.MaxCut
 import YangMills.Bhattacharjee.Transfer
 import YangMills.Bhattacharjee.Electric
 import YangMills.Bhattacharjee.LayerSums
+import YangMills.Bhattacharjee.GrowthRate
