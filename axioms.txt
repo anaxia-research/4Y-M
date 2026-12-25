@@ -722,6 +722,7 @@
 'YangMills.Bhattacharjee.GrowthRate.ratio_pow_24_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.Bhattacharjee.GrowthRate.tail_factor_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.Bhattacharjee.GrowthRate.tail_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bhattacharjee.GrowthRate.counts_24' depends on axioms: [propext]
 'YangMills.Bhattacharjee.GrowthRate.tail_fits_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.Bhattacharjee.GrowthRate.tail_fails_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.Bhattacharjee.GrowthRate.rate_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
