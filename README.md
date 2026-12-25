@@ -256,8 +256,8 @@ The rows of the transfer under 2γ < 1 from β_W = 0.4735 to 0.47385, the flux s
 
 [![Closure map of the paper](figures/closure_map_repo.png)](https://raw.githubusercontent.com/anaxia-research/4Y-M/main/figures/closure_map_hires.png)
 
-The closure map draws every labelled result of the paper as a vertex and every reference from a
-statement or proof to another result as a branch, read off the LaTeX source: 1203 results, 3316 dependencies, 101 cited works and 44 closure points. The full
+The closure map, headed by the paper's title, draws every labelled result of the paper as a vertex and every reference from a
+statement or proof to another result as a branch, read off the LaTeX source: 1255 results, 3498 dependencies, 101 cited works and 44 closure points. The full
 image is 9600 × 12800 pixels:
 [closure_map_hires.png](https://raw.githubusercontent.com/anaxia-research/4Y-M/main/figures/closure_map_hires.png)
 (about 40 MB; GitHub shows it through the raw link). The image above is a 3000 × 4000 copy.
