@@ -36,7 +36,7 @@ Lean 4 and Mathlib formalization for the paper
   [preprints.org/manuscript/202611.1282/v5](https://www.preprints.org/manuscript/202611.1282/v5).
   This repository accompanies it. Version 6 of the same record, *The Yang–Mills Mass
   Gap at One Physical Scale* (842 pages), was accepted on 25 December 2026. The tables
-  below follow version 7 of the paper (963 pages), which keeps the title and the main
+  below follow version 7 of the paper (979 pages), which keeps the title and the main
   theorem and adds the results marked *(version 7)*.
 - **Riemann hypothesis.** D. Bhattacharjee and U. Bhattacharya, *Proof of the
   Grand Riemann Hypothesis and the Conjectures That Follow*, Preprints
@@ -222,7 +222,7 @@ Pictures drawn by Deep Bhattacharjee and credited in the paper ("drawn after D. 
 | *(version 7)* Junction links (Subsections 30.11–30.13): a site inequality with seams cannot certify a growth rate below 6, the tented-loop dressing of the junctions cannot lower it, potentials that see the spins of the plaquettes do not help, and full sites push the bound to 98.9 for degree potentials and 21.3 for matching potentials, against 5.899 needed at 2/3 | proved (limits of the methods) |
 | *(version 7)* The entry estimate of the star inequality (Propositions 15.83, 15.86, 15.91, 15.93, Theorem C.14, Subsection 15.24): the Neumann factor is the worst case of its influence matrix; the field-dependent quarter A(κ)/κ < 1/4; averaged coefficients inside a star without a supremum over the changed coordinate, and the limits of path coupling, two-scale splitting and disagreement percolation; Bhattacharjee's torch operator, whose worst case is attained by staggered configurations | proved; the end point 0.47387 does not move |
 | *(version 7)* Bhattacharjee's row-trade and the neutral row (Appendix X, Subsections X.5–X.6): the row-trade gives the window inequality (Theorem X.11); a free massless field coupled to SU(2) shows that the neutral row carries no cancellation by itself (Propositions X.12–X.13); chessboard estimates, loop equations and decimation do not see the neutral record | the implication is proved; the row-trade itself remains |
-| *(version 7)* Junction polymers in a fixed exploration order (Subsections 30.14–30.18, Theorems 30.77 and 30.93, Propositions 30.79 and 30.85): the states that a fixed exploration order reaches; corner potentials on these states give the growth rate μ < 6.2135 for the components of spin ½, so these components converge for b < 0.631744; exact counts of the closed even polymers with at most 22 plaquettes; winding components and components with several sheets. For b between 0.47388 and 0.481 the datum on [0, b] then rests only on the components with an unfolded piece that uses a plaquette twice, with the room given in Theorem 30.93 | proved |
+| *(version 7)* Junction polymers in a fixed exploration order (Subsections 30.14–30.20, Theorems 30.77, 30.95, 30.99 and 30.108, Propositions 30.79, 30.85 and 30.87): the states that a fixed exploration order reaches; corner potentials on these states give the growth rate μ < 6.2135 for the components of spin ½, exact link patterns with corner potentials in each plane lower it to μ < 5.8610, and potentials that remember part of the exploration history lower it to μ < 5.6438, below 1/t(2/3) = 5.89876, so that at b = 2/3 their weights decay like 0.9568ⁿ in the size n (the datum at 2/3 would need a rate near 4.3); exact counts of the closed even polymers with at most 24 plaquettes; winding components and components with several sheets. For b between 0.47388 and 0.481 the datum on [0, b] then rests only on the components with an unfolded piece that uses a plaquette twice, with the room given in Theorem 30.95 | proved |
 | *(version 7)* The marginal of the plaquette variable (Subsections 15.19–15.22, Theorems 15.107 and 15.120): the entry estimate of the star inequality at β_W = 12/25 reduces to a bound on the Hessian of log Ψ on the sphere; Bhattacharjee's cancellation matrix writes this Hessian as one covariance, and Theorem 15.120 gives the criterion from it | proved |
 | The closure conjecture beyond β_W = 0.3626, with any base box, in particular across the crossover | conjectured (Conjecture R.3) |
 
@@ -257,7 +257,7 @@ The rows of the transfer under 2γ < 1 from β_W = 0.4735 to 0.47385, the flux s
 [![Closure map of the paper](figures/closure_map_repo.png)](https://raw.githubusercontent.com/anaxia-research/4Y-M/main/figures/closure_map_hires.png)
 
 The closure map draws every labelled result of the paper as a vertex and every reference from a
-statement or proof to another result as a branch, read off the LaTeX source: 1203 results, 3316 dependencies, 101 cited works and 44 closure points. The full
+statement or proof to another result as a branch, read off the LaTeX source: 1271 results, 3568 dependencies, 101 cited works and 44 closure points. The full
 image is 9600 × 12800 pixels:
 [closure_map_hires.png](https://raw.githubusercontent.com/anaxia-research/4Y-M/main/figures/closure_map_hires.png)
 (about 40 MB; GitHub shows it through the raw link). The image above is a 3000 × 4000 copy.
