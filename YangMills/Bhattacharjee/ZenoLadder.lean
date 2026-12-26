@@ -47,6 +47,10 @@ The site inequalities (more than four million exact comparisons at each point), 
 constants, the Bessel enclosures of `t(b)` and `ρ_b(2)`, the link factors from Finner's inequality
 and the telescoping lemmas are proved in the paper; the certificates are in the supplementary files.
 They enter here only as hypotheses on real numbers.
+* **Bhattacharjee's finite blow-up for pairs of sites** (Theorem 30.178, Corollary 30.179): the rate
+  `μ_♠ = 1000000/190839 ∈ (5.24, 5.2401)` (`mu_spade_lt`, `mu_spade_gt`), below `μ_◇`
+  (`mu_spade_lt_mu_diamond`), with `3 < μ_♠⁴`, `C_♠ ≤ 5917123/40000000 < 0.14793` and
+  `4 C_♠ < 0.59172`; `μ_♠ t ∈ (0.88832, 0.88833)` at `2/3` and the series bound `4.7071` there.
 -/
 
 namespace YangMills.Bhattacharjee.ZenoLadder
@@ -379,5 +383,40 @@ theorem every_sheet_14_25 {a : ℕ → ℝ} {t ρ C : ℝ} (ht0 : 0 ≤ t) (ht :
   have h1 : (0 : ℝ) < 1 - R := by linarith
   apply div_le_div_of_nonneg_right _ h1.le
   exact mul_le_mul_of_nonneg_right (by linarith) (pow_nonneg hR0 N)
+
+/-! ### 6. Bhattacharjee's finite blow-up for pairs of sites -/
+
+/-- Theorem 30.178(iii): `μ_♠ = 1000000/190839 < 5.2401`. -/
+theorem mu_spade_lt : (1000000 / 190839 : ℚ) < 5.2401 := by norm_num
+
+/-- The rate `μ_♠` exceeds `5.24`, so the four decimals of `5.2401` are needed. -/
+theorem mu_spade_gt : (5.24 : ℚ) < 1000000 / 190839 := by norm_num
+
+/-- The rate for pairs of sites lies below the single-site rate `μ_◇` of Theorem 30.153. -/
+theorem mu_spade_lt_mu_diamond : (1000000 / 190839 : ℚ) < 1000000 / 189753 := by norm_num
+
+/-- Corollary 30.179: the bracket `3^{1/4} ≤ λ ≤ μ_♠` is consistent, `3 < μ_♠⁴`. -/
+theorem three_lt_mu_spade_pow_four : (3 : ℚ) < (1000000 / 190839) ^ 4 := by norm_num
+
+/-- Theorem 30.178(ii): the exact upper bound `5917123/40000000` of `C_♠` is below `0.14793`. -/
+theorem C_spade_lt : (5917123 / 40000000 : ℚ) < 0.14793 := by norm_num
+
+/-- Theorem 30.178(iii): `4 C_♠ < 0.59172` whenever `C_♠ < 0.14793`. -/
+theorem four_C_spade_lt (C : ℝ) (h : C < 0.14793) : 4 * C < 0.59172 := by linarith
+
+/-- Corollary 30.179: for `1/5.898764 ≤ t ≤ 1/5.898763`, the enclosure of `t(2/3)`, the ratio
+`μ_♠ t` lies in `(0.88832, 0.88833)`. -/
+theorem rho_spade_two_thirds (t : ℝ) (h1 : 1 / 5.898764 ≤ t) (h2 : t ≤ 1 / 5.898763) :
+    0.88832 < (1000000 / 190839 : ℝ) * t ∧ (1000000 / 190839 : ℝ) * t < 0.88833 := by
+  constructor
+  · calc (0.88832 : ℝ) < 1000000 / 190839 * (1 / 5.898764) := by norm_num
+      _ ≤ 1000000 / 190839 * t := by gcongr
+  · calc (1000000 / 190839 : ℝ) * t ≤ 1000000 / 190839 * (1 / 5.898763) := by gcongr
+      _ < 0.88833 := by norm_num
+
+/-- Corollary 30.179: `4 · (5917123/40000000) · 0.88833/0.11167 < 4.7071`, the bound on the
+single-sheet series at `2/3`. -/
+theorem B_spade_value : (4 * (5917123 / 40000000) * 0.88833 / 0.11167 : ℚ) < 4.7071 := by
+  norm_num
 
 end YangMills.Bhattacharjee.ZenoLadder
