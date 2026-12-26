@@ -2,7 +2,7 @@
 
 Lean 4 and Mathlib formalization for the paper
 
-**The Yang–Mills Mass Gap at One Physical Scale**
+**Proof of the Yang–Mills Mass Gap from Finite Tori, with the Asymptotic Blow-up of the Zeno Ladder**
 
 ## Authors
 
@@ -36,7 +36,8 @@ Lean 4 and Mathlib formalization for the paper
   [preprints.org/manuscript/202611.1282/v5](https://www.preprints.org/manuscript/202611.1282/v5).
   This repository accompanies it. Version 6 of the same record, *The Yang–Mills Mass
   Gap at One Physical Scale* (842 pages), was accepted on 25 December 2026. The tables
-  below follow version 7 of the paper (1021 pages), which keeps the title and the main
+  below follow version 7 of the paper (1036 pages), *Proof of the Yang–Mills Mass Gap
+  from Finite Tori, with the Asymptotic Blow-up of the Zeno Ladder*, which keeps the main
   theorem and adds the results marked *(version 7)*.
 - **Riemann hypothesis.** D. Bhattacharjee and U. Bhattacharya, *Proof of the
   Grand Riemann Hypothesis and the Conjectures That Follow*, Preprints
@@ -226,18 +227,22 @@ Pictures drawn by Deep Bhattacharjee and credited in the paper ("drawn after D. 
 | *(version 7)* The marginal of the plaquette variable (Subsections 15.19–15.22, Theorems 15.107 and 15.120): the entry estimate of the star inequality at β_W = 12/25 reduces to a bound on the Hessian of log Ψ on the sphere; Bhattacharjee's cancellation matrix writes this Hessian as one covariance, and Theorem 15.120 gives the criterion from it | proved |
 | *(version 7)* Bałaban's programme as far as it is proved (Appendix X, Subsection X.8: Theorems X.38, X.39 and X.42, Table 53): the crossover quantity cut off at any depth before the crossover is below (3/32)(32/63)⁹ < 1/4097 on boxes of side at least 36 times the test scale, unconditionally on [0, 0.47387]; the crossover condition is equivalent to the global bound along one sequence with the asymptotic-freedom calibration, and to Statement (D) along its meshes; a table gives each step of the programme with its proved range, its source and what remains (the existence of the continuum limit, Statement (E), the neutral half of the datum on 0.47387 < β_W < 2/3 and Statement (D)) | proved |
 | *(version 7)* One window for every compact simple group (Subsection 31.5, Corollaries 31.12–31.14): for g₀²h^∨ > 68.33 every compact simple group in every faithful representation has the cube inequality at every size and the gap ε/(1250e²) for every torus limit, with constants that depend on g₀²h^∨ alone | proved in the paper |
-| *(version 7)* The phase of an electric flux sector (Proposition 30.166, Remarks 30.167–30.169): the flux phase drops out onto the vacuum; the band beyond 0.47387 needs the zero-flux gap m₁⁽⁰⁾ > 0.5004 on the slice (ℤ/34)³ at T = 17 | proved in the paper |
-| *(version 7)* The first interval of the band (Propositions 30.170–30.178, Subsection 30.28, Theorem X.28, Proposition X.29): small-box thresholds 13γ < 4 ⇔ β < 0.4786479, 2γ < 1 ⇔ β < 0.5615528, γ < 1 ⇔ β < 0.6514600, and the single-link certificate below 1 exactly for β < 2/9; the comparison with the ℤ₂ model to within 96εT⁴; the exact split X(T;β) = X^U(T/2;β) − (D(Λ₁(T)) − T·d_T) of one decimation step, with a loss of at least 48T⁴𝓛, 𝓛 > 2.26·10⁻³ on [β₀, 0.63] | proved (exact relations) |
+| *(version 7)* The phase of an electric flux sector (Proposition 30.191, Remarks 30.192–30.194): the flux phase drops out onto the vacuum; the band beyond 0.47387 needs the zero-flux gap m₁⁽⁰⁾ > 0.5004 on the slice (ℤ/34)³ at T = 17 | proved in the paper |
+| *(version 7)* The first interval of the band (Propositions 30.195–30.203, Subsection 30.32, Theorem X.28, Proposition X.29): small-box thresholds 13γ < 4 ⇔ β < 0.4786479, 2γ < 1 ⇔ β < 0.5615528, γ < 1 ⇔ β < 0.6514600, and the single-link certificate below 1 exactly for β < 2/9; the comparison with the ℤ₂ model to within 96εT⁴; the exact split X(T;β) = X^U(T/2;β) − (D(Λ₁(T)) − T·d_T) of one decimation step, with a loss of at least 48T⁴𝓛, 𝓛 > 2.26·10⁻³ on [β₀, 0.63] | proved (exact relations) |
 | *(version 7)* Decimation as a relative entropy (Appendix X, Propositions X.31–X.33): the free-energy gain of one decimation step is a relative entropy whose density is constant on translation orbits, so there is no small region to cut out; the decimated rung fails at small coupling; on the window a plaquette is far from the identity with conditional probability at least 0.2231, so a large-field cut fails by a factor above 12 | proved (limits of the methods) |
 | *(version 7)* The smallest certifying cube (Corollary 30.39, Remarks 30.40–30.41): one inequality between partition functions of (ℤ/6)³ at time extents 3 and 4 decides a first interval of width up to 6.28·10⁻⁸; its quantity is one positive sum over the whole spectrum, and the zero-flux block invariant under all symmetries has dimension at least 2.67·10¹²⁵ | proved; the computation is far out of reach |
 | *(version 7)* The short-distance constructions of November 2026 (Appendix X, Proposition X.43, Theorem X.44): the paper's proved ranges meet their tunings at only finitely many spacings; with the datum along their couplings, their limit has the paper's gap and its components coincide | proved; the constructions themselves are not refereed |
+| *(version 7)* The Bhattacharjee–Zeno ladder (Subsection 30.21, Lemma 30.115, Theorem 30.116, Remarks 30.117–30.118): read as Zeno's race between Achilles and the tortoise, the single-sheet polymers of size n weigh at most 4C♯ρ(b)ⁿ with ρ(b) = μ♯ t(b); the ratio is 0.68617 at β_W = 0.47387 and 0.95677 at 2/3, the series converges up to the Zeno point 0.69798 and blows up at a finite coupling b_crit ≤ 5.2932, where directed chains of 3-cubes (3^{k−1} spheres with 4k + 2 plaquettes) make it diverge | proved in the paper (exact rational enclosures) |
+| *(version 7)* The ladder for every sheet number (Subsection 30.22, Lemmas 30.119–30.125, Theorem 30.126): one global stamp slid over the sites of the exploration, with Finner's inequality, bounds the components of every sheet number by 4C♭R♭ⁿ, C♭ < 0.8875, with R♭ < 0.90394 at β_W = 0.47387, R♭ < 0.95280 at 1/2 and R♭ < 0.99939 at 21/40 = 0.525 | proved in the paper (3,009,742 site inequalities in exact arithmetic) |
+| *(version 7)* Lifting pairs of sheets off the odd base (Subsection 30.23, Theorems 30.131 and 30.133, Corollary 30.134): the on-base family converges up to 0.553 (sheet cap 3), the foams up to 0.5917 (sheet cap 2) | proved in the paper |
+| *(version 7)* Consequences of the ladder (Subsection 30.24, Figure 47, Corollaries 30.137–30.139): tails below 37 · 0.90394^N at β_W = 0.47387 with all moments finite; radius of convergence 1/λ ∈ [1/5.6438, 3^{−1/4}] with a singular point on the positive axis and real-analyticity on (0, b_crit); at least 3^{k−1} lattice 2-spheres of 4k + 2 plaquettes through every plaquette, so the growth rate of closed single-sheet components lies in [3^{1/4}, 5.6438] | proved in the paper |
 | The closure conjecture beyond β_W = 0.43 on the base box T∗ (beyond 0.4507 on 2⁹T∗, beyond 0.47387 on every base box), in particular across the crossover | conjectured (Conjecture R.3) |
 
 [![Lean](https://github.com/anaxia-research/4Y-M/actions/workflows/lean.yml/badge.svg)](https://github.com/anaxia-research/4Y-M/actions/workflows/lean.yml)
 
 ## Bhattacharjee's constructions
 
-The paper contains Bhattacharjee's strong chart, Bhattacharjee's tilted-marginal leakage bound and Bhattacharjee's closure theorem with the flux split: the one-cube datum and the finite-torus inequality uniformly in the volume up to β_W = 0.4507, the lattice gap uniformly in the volume up to β_W = 0.47385, a zero-free complex neighbourhood of [−0.4507, 0.4507] for every torus partition function, and the closure theorem, which carries the zero-flux gap to every larger coupling under one condition on the rate at which the lowest zero-flux level falls, and the inequality under a thermal form of that condition and a condition on the electric-flux free energies. Thirteen corollaries follow in the paper, among them uniqueness of the Gibbs state for β_W ≤ 0.4507 and Wilson's area law for β_W < 2/3. The paper also proves Bhattacharjee's light-cone comparison (the one-cube datum, T* ≤ T₁ and the finite-torus inequality on the whole range 0 ≤ β_W ≤ 0.47385, at explicit scales T₁), Bhattacharjee's slab vortex bound (the electric-flux budget at the rungs below β_W = 2/3), Bhattacharjee's rotated slab bound (every nonzero electric-flux level at least ½ log(2/(3β_W)) and a linearly rising static potential below β_W = 2/3), Bhattacharjee's window covering, Bhattacharjee's uniform strong chart for every compact simple group (g₀²h^∨ > 44 + 4√37) and Bhattacharjee's group covering; these are proved in the paper, not in Lean. The parts of the constructions that are formalised here are listed below; the rest is proved in the paper.
+The paper contains Bhattacharjee's strong chart, Bhattacharjee's tilted-marginal leakage bound and Bhattacharjee's closure theorem with the flux split: the one-cube datum and the finite-torus inequality uniformly in the volume up to β_W = 0.4507, the lattice gap uniformly in the volume up to β_W = 0.47385, a zero-free complex neighbourhood of [−0.4507, 0.4507] for every torus partition function, and the closure theorem, which carries the zero-flux gap to every larger coupling under one condition on the rate at which the lowest zero-flux level falls, and the inequality under a thermal form of that condition and a condition on the electric-flux free energies. The paper also contains the Bhattacharjee–Zeno ladder (Subsections 30.21–30.24): the size-by-size bound read as Zeno's race, its asymptotic blow-up at a finite coupling, and its spreading to every sheet number up to β_W = 0.525 by one global stamp slid over the sites of the exploration. Thirteen corollaries follow in the paper, among them uniqueness of the Gibbs state for β_W ≤ 0.4507 and Wilson's area law for β_W < 2/3. The paper also proves Bhattacharjee's light-cone comparison (the one-cube datum, T* ≤ T₁ and the finite-torus inequality on the whole range 0 ≤ β_W ≤ 0.47385, at explicit scales T₁), Bhattacharjee's slab vortex bound (the electric-flux budget at the rungs below β_W = 2/3), Bhattacharjee's rotated slab bound (every nonzero electric-flux level at least ½ log(2/(3β_W)) and a linearly rising static potential below β_W = 2/3), Bhattacharjee's window covering, Bhattacharjee's uniform strong chart for every compact simple group (g₀²h^∨ > 44 + 4√37) and Bhattacharjee's group covering; these are proved in the paper, not in Lean. The parts of the constructions that are formalised here are listed below; the rest is proved in the paper.
 
 The modules in `YangMills/Bhattacharjee/` formalise the finite, combinatorial, algebraic and
 elementary-analytic parts of Deep Bhattacharjee's new constructions. The spectral theory, the
@@ -264,7 +269,7 @@ The rows of the transfer under 2γ < 1 from β_W = 0.4735 to 0.47385, the flux s
 [![Closure map of the paper](figures/closure_map_repo.png)](https://github.com/anaxia-research/4Y-M/blob/main/figures/closure_map_hires.png)
 
 The closure map draws every labelled result of the paper as a vertex and every reference from a
-statement or proof to another result as a branch, read off the LaTeX source: 1309 results, 3744 dependencies, 106 cited works and 44 closure points. The full
+statement or proof to another result as a branch, read off the LaTeX source: 1332 results, 3819 dependencies, 106 cited works and 44 closure points. The full
 image is 9600 × 12800 pixels:
 [closure_map_hires.png](https://github.com/anaxia-research/4Y-M/blob/main/figures/closure_map_hires.png)
 (about 40 MB; the link opens its page on GitHub). The image above is a 3000 × 4000 copy.
@@ -601,7 +606,8 @@ the research workspace of Deep Bhattacharjee, and its construction engine
 @misc{Bhattacharjee2026YangMills,
   author       = {Bhattacharjee, Deep and Bhattacharya, Ushashi and Lockwood, James Montgomery
                   and Romanov, Tristan and Sessford, Ikailo John and Singha Roy, Sanjeevan},
-  title        = {The {Yang--Mills} Mass Gap at One Physical Scale},
+  title        = {Proof of the {Yang--Mills} Mass Gap from Finite Tori, with the Asymptotic
+                  Blow-up of the {Zeno} Ladder},
   year         = {2026},
   note         = {Preprint},
   url          = {https://github.com/anaxia-research/4Y-M}
