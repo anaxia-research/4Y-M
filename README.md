@@ -2,7 +2,7 @@
 
 Lean 4 and Mathlib formalization for the paper
 
-**Proof of the Yang–Mills Mass-Gap with Asymptotic Blow-up**
+**Proof of the Yang–Mills Mass Gap with Finite Blow-up**
 
 ## Authors
 
@@ -27,6 +27,31 @@ Lean 4 and Mathlib formalization for the paper
   sanjeevan9905@gmail.com.
   ORCID [0000-0002-6148-1421](https://orcid.org/0000-0002-6148-1421).
 
+## Author contributions
+
+- **Deep Bhattacharjee** led the project, posed the problem in the form treated in the paper,
+  carried out the research and wrote the paper. The proofs and the constructions are his: the
+  lattice gap and the cube inequality, the reduction to one scale, the quasi-Lee–Yang
+  construction, the strong chart and the star-decimation route, Bhattacharjee's closure theorem
+  with its flux split, the window covering and the group covering, the zero-flux window
+  criterion, the **Bhattacharjee–Zeno ladder** (the size-by-size bound read as Zeno's race, its
+  blow-up at a finite coupling, and its spreading to every sheet number by one global stamp and by
+  messages on the enlarged class), and **Bhattacharjee's finite blow-up (reciprocal
+  cancellation)**: the look-ahead potentials on designated and old links, which lower the
+  single-sheet growth rate to 5.2701 and move the Zeno point to 0.7497, and their transfer to the
+  enlarged class, which carries the ladder for every sheet number to 14/25 = 0.56 (Subsections
+  30.21–30.29). He made all the computations and the formal proofs of the finite arithmetic in
+  this repository.
+- **Ushashi Bhattacharya** read the manuscript and verified its arguments and references.
+- **James Montgomery Lockwood** proposed the six-dimensional lift, wrote formal proofs for the
+  lattice part, proposed block-projection metrics for the cube inequality, proved the closure
+  theorem at a partial star and gave the threshold of the zero-free channel for every compact
+  simple group.
+- **Tristan Romanov** contributed to the strong-coupling analysis (the layer bound and the block
+  responses), ran numerical experiments on the cube gap of SU(2) and supplied computing tools.
+- **Ikailo John Sessford** formalised the strong-coupling analysis on periodic lattices.
+- **Sanjeevan Singha Roy** read the manuscript.
+
 ## Papers
 
 - **Yang–Mills.** D. Bhattacharjee, U. Bhattacharya, J. M. Lockwood, T. Romanov,
@@ -36,8 +61,8 @@ Lean 4 and Mathlib formalization for the paper
   [preprints.org/manuscript/202611.1282/v5](https://www.preprints.org/manuscript/202611.1282/v5).
   This repository accompanies it. Version 6 of the same record, *The Yang–Mills Mass
   Gap at One Physical Scale* (842 pages), was accepted on 25 December 2026. The tables
-  below follow version 7 of the paper (1041 pages), *Proof of the Yang–Mills Mass-Gap
-  with Asymptotic Blow-up*, which keeps the main
+  below follow version 7 of the paper (1060 pages), *Proof of the Yang–Mills Mass Gap
+  with Finite Blow-up*, which keeps the main
   theorem and adds the results marked *(version 7)*.
 - **Riemann hypothesis.** D. Bhattacharjee and U. Bhattacharya, *Proof of the
   Grand Riemann Hypothesis and the Conjectures That Follow*, Preprints
@@ -227,15 +252,19 @@ Pictures drawn by Deep Bhattacharjee and credited in the paper ("drawn after D. 
 | *(version 7)* The marginal of the plaquette variable (Subsections 15.19–15.22, Theorems 15.107 and 15.120): the entry estimate of the star inequality at β_W = 12/25 reduces to a bound on the Hessian of log Ψ on the sphere; Bhattacharjee's cancellation matrix writes this Hessian as one covariance, and Theorem 15.120 gives the criterion from it | proved |
 | *(version 7)* Bałaban's programme as far as it is proved (Appendix X, Subsection X.8: Theorems X.38, X.39 and X.42, Table 53): the crossover quantity cut off at any depth before the crossover is below (3/32)(32/63)⁹ < 1/4097 on boxes of side at least 36 times the test scale, unconditionally on [0, 0.47387]; the crossover condition is equivalent to the global bound along one sequence with the asymptotic-freedom calibration, and to Statement (D) along its meshes; a table gives each step of the programme with its proved range, its source and what remains (the existence of the continuum limit, Statement (E), the neutral half of the datum on 0.47387 < β_W < 2/3 and Statement (D)) | proved |
 | *(version 7)* One window for every compact simple group (Subsection 31.5, Corollaries 31.12–31.14): for g₀²h^∨ > 68.33 every compact simple group in every faithful representation has the cube inequality at every size and the gap ε/(1250e²) for every torus limit, with constants that depend on g₀²h^∨ alone | proved in the paper |
-| *(version 7)* The phase of an electric flux sector (Proposition 30.199, Remarks 30.200–30.202): the flux phase drops out onto the vacuum; the band beyond 0.47387 needs the zero-flux gap m₁⁽⁰⁾ > 0.5004 on the slice (ℤ/34)³ at T = 17 | proved in the paper |
-| *(version 7)* The first interval of the band (Propositions 30.203–30.211, Subsection 30.33, Theorem X.28, Proposition X.29): small-box thresholds 13γ < 4 ⇔ β < 0.4786479, 2γ < 1 ⇔ β < 0.5615528, γ < 1 ⇔ β < 0.6514600, and the single-link certificate below 1 exactly for β < 2/9; the comparison with the ℤ₂ model to within 96εT⁴; the exact split X(T;β) = X^U(T/2;β) − (D(Λ₁(T)) − T·d_T) of one decimation step, with a loss of at least 48T⁴𝓛, 𝓛 > 2.26·10⁻³ on [β₀, 0.63] | proved (exact relations) |
+| *(version 7)* The phase of an electric flux sector (Proposition 30.224, Remarks 30.225–30.227): the flux phase drops out onto the vacuum; the band beyond 0.47387 needs the zero-flux gap m₁⁽⁰⁾ > 0.5004 on the slice (ℤ/34)³ at T = 17 | proved in the paper |
+| *(version 7)* The first interval of the band (Propositions 30.228–30.236, Subsection 30.37, Theorem X.28, Proposition X.29): small-box thresholds 13γ < 4 ⇔ β < 0.4786479, 2γ < 1 ⇔ β < 0.5615528, γ < 1 ⇔ β < 0.6514600, and the single-link certificate below 1 exactly for β < 2/9; the comparison with the ℤ₂ model to within 96εT⁴; the exact split X(T;β) = X^U(T/2;β) − (D(Λ₁(T)) − T·d_T) of one decimation step, with a loss of at least 48T⁴𝓛, 𝓛 > 2.26·10⁻³ on [β₀, 0.63] | proved (exact relations) |
 | *(version 7)* Decimation as a relative entropy (Appendix X, Propositions X.31–X.33): the free-energy gain of one decimation step is a relative entropy whose density is constant on translation orbits, so there is no small region to cut out; the decimated rung fails at small coupling; on the window a plaquette is far from the identity with conditional probability at least 0.2231, so a large-field cut fails by a factor above 12 | proved (limits of the methods) |
 | *(version 7)* The smallest certifying cube (Corollary 30.39, Remarks 30.40–30.41): one inequality between partition functions of (ℤ/6)³ at time extents 3 and 4 decides a first interval of width up to 6.28·10⁻⁸; its quantity is one positive sum over the whole spectrum, and the zero-flux block invariant under all symmetries has dimension at least 2.67·10¹²⁵ | proved; the computation is far out of reach |
 | *(version 7)* The short-distance constructions of November 2026 (Appendix X, Proposition X.43, Theorem X.44): the paper's proved ranges meet their tunings at only finitely many spacings; with the datum along their couplings, their limit has the paper's gap and its components coincide | proved; the constructions themselves are not refereed |
 | *(version 7)* The Bhattacharjee–Zeno ladder (Subsection 30.21, Lemma 30.115, Theorem 30.116, Remarks 30.117–30.118): read as Zeno's race between Achilles and the tortoise, the single-sheet polymers of size n weigh at most 4C♯ρ(b)ⁿ with ρ(b) = μ♯ t(b); the ratio is 0.68617 at β_W = 0.47387 and 0.95677 at 2/3, the series converges up to the Zeno point 0.69798 and blows up at a finite coupling b_crit ≤ 5.2932, where directed chains of 3-cubes (3^{k−1} spheres with 4k + 2 plaquettes) make it diverge | proved in the paper (exact rational enclosures) |
 | *(version 7)* The ladder for every sheet number (Subsection 30.22, Lemmas 30.119–30.125, Theorem 30.126): one global stamp slid over the sites of the exploration, with Finner's inequality, bounds the components of every sheet number by 4C♭R♭ⁿ, C♭ < 0.8875, with R♭ < 0.90394 at β_W = 0.47387, R♭ < 0.95280 at 1/2 and R♭ < 0.99939 at 21/40 = 0.525 | proved in the paper (3,009,742 site inequalities in exact arithmetic) |
 | *(version 7)* Lifting pairs of sheets off the odd base (Subsection 30.23, Theorems 30.131 and 30.133, Corollary 30.134): the on-base family converges up to 0.553 (sheet cap 3), the foams up to 0.5917 (sheet cap 2); beyond 11/20 these are the families the ladder reaches | proved in the paper |
-| *(version 7)* Messages on the enlarged class (Subsection 30.25, Theorem 30.145, Corollary 30.146): the history-label potentials of the single-sheet rate 5.6438, carried over to every sheet number, give the ladder for all components up to β_W = 11/20 = 0.55 with ratio R♮(b) = max(t/y₁, ρ_b(2)/y₂), 1/y₁ < 7.10909; R♮ < 0.86432 at β_W = 0.47387, < 0.95559 at 21/40 and < 0.999996 at 11/20; first-site constant C < 0.84014; the tails and moments of the ladder hold on (0, 11/20] | proved in the paper (4,272,729 inequalities in exact arithmetic) |
+| *(version 7)* Messages on the enlarged class (Subsection 30.25, Theorem 30.145, Corollary 30.146): the history-label potentials of the single-sheet rate 5.6438, carried over to every sheet number, give the ladder for all components up to β_W = 11/20 = 0.55 with ratio R♮(b) = max(t/y₁, ρ_b(2)/y₂), 1/y₁ < 7.10909; R♮ < 0.86432 at β_W = 0.47387, < 0.95559 at 21/40 and < 0.999996 at 11/20; first-site constant C < 0.84014; the tails and moments of the ladder hold on (0, 11/20] | proved in the paper (4,272,729 inequalities in exact arithmetic); the arithmetic in Lean (`ZenoLadder.lean`) |
+| *(version 7)* Bhattacharjee's finite blow-up: designated links and old links (Subsection 30.26, Theorem 30.153, Corollary 30.154): look-ahead labels on the class R* give the single-sheet rate μ_◇ = 1000000/189753 < 5.2701 with first-site constant C_◇ < 0.17071; the single-sheet ladder has ratio μ_◇t ∈ (0.89340, 0.89341) at 2/3, halving point in (0.36844, 0.36845), Zeno point b_Z^◇ ∈ (0.74972, 0.74973), and series below 5.7233 at 2/3 | proved in the paper (514,283 inequalities in exact arithmetic); the arithmetic in Lean (`ZenoLadder.lean`) |
+| *(version 7)* The ladder up to 223/400 (Subsection 30.27, Theorem 30.157, Corollary 30.158): the message stamp on the enlarged class with new potentials gives the ladder for all components up to β_W = 223/400 = 0.5575, 1/y₁ < 7.01583, R♮(223/400) < 0.999996, C♮ < 0.92263, tails below 26 · 0.85299^N at 0.47387 | proved in the paper (4,272,729 inequalities in exact arithmetic); the arithmetic in Lean (`ZenoLadder.lean`) |
+| *(version 7)* Bhattacharjee's finite blow-up on the enlarged class (Subsection 30.28, Theorem 30.166, Corollary 30.167): the look-ahead labels carried to every sheet number give the ladder for all components up to β_W = 14/25 = 0.56, 1/y₁ < 6.98529, R♭♮(14/25) < 0.999995, C♭♮ < 0.90330, tails below 24 · 0.84927^N at 0.47387, and every moment finite | proved in the paper (4,273,161 inequalities in exact arithmetic); the arithmetic in Lean (`ZenoLadder.lean`) |
+| *(version 7)* Consequences of the finite blow-up (Subsection 30.29, Corollaries 30.169–30.170, Proposition 30.171): the link-connected mod-2 plaquette cycles of size n through a plaquette of Z⁴ number fewer than 0.17071 · 5.2701ⁿ (growth constant in [3^{1/4}, 5.2701]); the size-resolved tail at the look-ahead rate (factor below 0.00748 at 24 plaquettes) and the single-sheet tail up to 0.73412; with it the room of the reduction beyond β_W = 0.47387 grows to at least 1.652 · 10⁻² at the first pairs (the end point 0.47387 of the datum is unchanged) | proved in the paper |
 | *(version 7)* Consequences of the ladder (Subsection 30.24, Figure 47, Corollaries 30.137–30.139): tails below 37 · 0.90394^N at β_W = 0.47387 with all moments finite; radius of convergence 1/λ ∈ [1/5.6438, 3^{−1/4}] with a singular point on the positive axis and real-analyticity on (0, b_crit); at least 3^{k−1} lattice 2-spheres of 4k + 2 plaquettes through every plaquette, so the growth rate of closed single-sheet components lies in [3^{1/4}, 5.6438] | proved in the paper |
 | The closure conjecture beyond β_W = 0.43 on the base box T∗ (beyond 0.4507 on 2⁹T∗, beyond 0.47387 on every base box), in particular across the crossover | conjectured (Conjecture R.3) |
 
@@ -262,6 +291,7 @@ enter the Lean statements only as assumptions on abstract functions.
 | Bhattacharjee's tilted-marginal leakage bound | every solution `y` of `(I − cA₇^{(a)})y = e_b` has `1ᵀy = (1 + c)/(1 − 4c − 6c²)`, for every adjacent pair (existence of the solution is not formalised), so `γ = c(1 + c)/(1 − 4c − 6c²)`; `2γ < 1` for `0 ≤ β_W ≤ 0.5615`, `2γ > 1` at `0.5616`, `13γ/4 > 1` at `0.4787`; the radius condition, its failure at `r − 1`, `BP(n, ϖ)` and the gap for the rows `0.4735`, `0.4787`, `1/2`, `0.55` of the transfer table (`Transfer.lean`); the leakage bound and the transfer theorem are in the paper |
 | Rows of the block Poincaré inequality up to `β_W = 0.4735` (with Bhattacharjee's tangent-map transport) | the four rows `(47/100, 1/25, 43)`, `(59/125, 1/50, 45)`, `(473/1000, 9/1000, 47)`, `(947/2000, 3/10⁴, 56)`: `13γ/4 < 1`, `M_r`, `S_r`, the radius condition and its failure at `r − 1`, `BP(90, 3.04·10⁻¹⁰)`, …, `BP(116, 8.28·10⁻¹³)` and the gaps (`Transfer.lean`); the row sums of the star condition are computed in the supplementary files |
 | Bhattacharjee's layer sums and the cube the window criterion needs | the decay parameter `r(β) = ((1-β) - √D)/(β/2)`, `D = (1-β)² - β²/4 = (1-3β/2)(1-β/2)`, is the smaller root of `β/4 x² - (1-β)x + β/4` and satisfies `0 < r(β) < 3β/2` on `(0, 2/3)`, with the Poisson normalisation `(β/4)(1/r - r) = √D`; a certificate turns rational bounds on `r` and `√D` into `ε* < 8/7` and `δ* ≤ c/2`, `c = 1/4160`, and certifies the cubes of time extent `17, 18, 23, 33, 75, 126, 463` at `b = 0.47388, 0.5, 0.55, 0.6, 0.65, 0.66, 0.666`, while time extent `16` fails at `0.47388`; the temporal-gauge contraction `α = β_t/2 + 3β_s < 1` gives `X = 2(1-3β_s)/β_t ≥ 1/α`, and the areas of `R` and `R'` are `19613262739/180000000000` and `69124950553/1080000000000`, so the contraction removes 41.2–41.3% of `R` (Theorem V.13, Corollary V.17) (`LayerSums.lean`); the influence-matrix estimates and the vortex bound itself are in the paper |
+| Bhattacharjee's finite blow-up (reciprocal cancellation) and Bhattacharjee's Zeno ladders | the single-sheet rate `μ_◇ = 1000000/189753 ∈ (5.27, 5.2701)`, below `μ♯ = 1000000/177187`, with `3 < μ_◇⁴`, `C_◇ ≤ 5334587/31250000 < 0.17071` and `4C_◇ < 0.68284`; `μ_◇t ∈ (0.89340, 0.89341)` for `1/5.898764 ≤ t ≤ 1/5.898763`, `μ_◇t < μ♯t`, and `4C_◇ρ/(1 − ρ) < 5.7233` for `ρ < 0.89341` (against `4 · 0.36928 · 0.95677/0.04323 < 32.70` with `μ♯`); the intermediate rates `200000/35587 < 5.62004`, `1000000/178571 < 5.60002`, `1000000/179179 < 5.58102`; the chains of cubes `Σ_k 4·3^k t^(4k+6) = 4t⁶/(1 − 3t⁴)` for `3t⁴ < 1`; the geometric ladder `Σ_{n≥N} 4CR^n = 4CR^N/(1 − R)` for `0 ≤ R < 1`, so that rungs `0 ≤ a_n ≤ 4CR^n` are summable, with tail from `N` at most `4CR^N/(1 − R)`, sum at most `4C` when `R ≤ 1/2`, and every moment `Σ n^m a_n` finite; at the three points `11/20`, `223/400`, `14/25` of the every-sheet ladder, `1/y₁ < 7.10909, 7.01583, 6.98529`, `4C < 3.3606, 3.6906, 3.6132`, and `R = max(t/y₁, ρ(2)/y₂) < 0.999996, 0.999996, 0.999995` from rational enclosures of `t(b₁)` and `ρ_{b₁}(2)` (`t/y₁ < 0.9999954`, `ρ(2)/y₂ < 0.9999870` at `223/400`; `t/y₁ < 0.9999949`, `ρ(2)/y₂ < 0.9999547` at `14/25`); the tails below `25 · 0.86432^N`, `26 · 0.85299^N` and `24 · 0.84927^N` at `β_W = 0.47387`; the improvement factors `(269/2000)(10⁶/140665) ∈ (0.95617, 0.95618)`, `max(y₁/y₁′, y₂/y₂′) < 0.98689` and `< 0.99565` (`ZenoLadder.lean`); the site inequalities, the first-site constants, the Bessel enclosures of `t(b)` and `ρ_b(2)`, the link factors from Finner's inequality and the telescoping lemmas are in the paper and enter only as hypotheses on real numbers |
 
 The rows of the transfer under 2γ < 1 from β_W = 0.4735 to 0.47385, the flux split of the closure theorem, the electric-flux budget and the corollaries are proved in the paper, not in Lean.
 
@@ -270,7 +300,7 @@ The rows of the transfer under 2γ < 1 from β_W = 0.4735 to 0.47385, the flux s
 [![Closure map of the paper](figures/closure_map_repo.png)](https://github.com/anaxia-research/4Y-M/blob/main/figures/closure_map_hires.png)
 
 The closure map draws every labelled result of the paper as a vertex and every reference from a
-statement or proof to another result as a branch, read off the LaTeX source: 1341 results, 3856 dependencies, 107 cited works and 44 closure points. The full
+statement or proof to another result as a branch, read off the LaTeX source: 1365 results, 3990 dependencies, 107 cited works and 44 closure points. The full
 image is 9600 × 12800 pixels:
 [closure_map_hires.png](https://github.com/anaxia-research/4Y-M/blob/main/figures/closure_map_hires.png)
 (about 40 MB; the link opens its page on GitHub). The image above is a 3000 × 4000 copy.
@@ -301,11 +331,11 @@ and threshold of the main theorems is proved here from its definition.
 
 | | |
 |---|---|
-| Modules | 106 |
-| Theorems and lemmas | 1790 |
+| Modules | 107 |
+| Theorems and lemmas | 1835 |
 | Definitions | 475 |
-| Lines | about 22,600 |
-| Theorems audited | 3097 (all declarations in the `YangMills` namespace, including auxiliary ones) |
+| Lines | about 23,000 |
+| Theorems audited | 3149 (all declarations in the `YangMills` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.33.0, Mathlib `v4.33.0` |
 
@@ -459,6 +489,7 @@ Each row names a statement and the Lean theorems that prove it.
 | Bhattacharjee's star-decimation route: quarters and constants | `YangMills.StarDecimation.link_one_even_end`, `YangMills.StarDecimation.quarter_sizes_four`, `YangMills.StarDecimation.quarter_independent_four`, `YangMills.StarDecimation.quarter_independent_six`, `YangMills.StarDecimation.neighbours_distinct_four`, `YangMills.StarDecimation.neighbours_distinct_six`, `YangMills.StarDecimation.eight_per_quarter_four`, `YangMills.StarDecimation.eight_per_quarter_six`, `YangMills.StarDecimation.two_per_quarter_four`, `YangMills.StarDecimation.two_per_quarter_six`, `YangMills.StarDecimation.log_63_32_gt`, `YangMills.StarDecimation.qd_constants`, `YangMills.StarDecimation.sd_constants`, `YangMills.StarDecimation.eps_one_exact`, `YangMills.StarDecimation.varpi_n_ge`, `YangMills.StarDecimation.uniform_poly`, `YangMills.StarDecimation.n_one_least`, `YangMills.StarDecimation.varpi_uniform`, `YangMills.StarDecimation.gap_uniform`, `YangMills.StarDecimation.datum_gaps` | On (ℤ/4)⁴ and (ℤ/6)⁴ every link has one even end point; the quarters {0000, 1111}, {0011, 1100}, {0101, 1010}, {0110, 1001} of the even vertices (32 each on (ℤ/4)⁴) are independent sets of stars; the 24 opposite corners v + σ + τ are distinct, 8 in each other quarter, and each link lies in six plaquettes, two towards each other quarter (Lemma qd:lem:comb); log(63/32) > 0.6773 and e² < 7.3890561; the margins 123/10⁴, 11/10³, 19/100, 3/10 below Row ≤ 0.987616, 0.98893, 0.80826, 0.69210, the cube constants 123/(10⁴·10496) > 1.17·10⁻⁶ and 11/(10³·10496) > 1.04·10⁻⁶, the gaps above 1.54·10⁻⁹, 1.38·10⁻⁹, 2.38·10⁻⁸, 3.77·10⁻⁸; λ_loc = 297/1172 and ε₁ = 903/2344903 > 3.8509·10⁻⁴, ϖ_n ≥ ε₁n⁻⁴; (n−3)⁴ − a(n−3)³ − b((n−1)⁴ − (n−3)⁴) ≥ n⁴ − Kn³ with K = 12 + a + 8b, n₁ = 517, ε₁/517⁴ > 5.39·10⁻¹⁵ and the gap above 8.159·10⁻⁶; log(63/32)/T₀ above 4.08·10⁻⁵, 3.45·10⁻⁵, 1.689·10⁻³ at T₀ = 16586, 19629, 401. |
 | Layer sums and the cube of the window criterion | `YangMills.Bhattacharjee.LayerSums.r_bounds`, `YangMills.Bhattacharjee.LayerSums.poisson_normalisation`, `YangMills.Bhattacharjee.LayerSums.cube_certificate`, `YangMills.Bhattacharjee.LayerSums.cube_at_047388`, `YangMills.Bhattacharjee.LayerSums.cube_16_fails`, `YangMills.Bhattacharjee.LayerSums.alpha_lt_one_iff`, `YangMills.Bhattacharjee.LayerSums.removed_fraction` | The vortex decay rate is below 3β/2 on (0, 2/3); the cubes of time extent 17, 18, 23, 33, 75, 126 and 463 pass the window test at b = 0.47388, …, 0.666 and time extent 16 fails at 0.47388; the contraction region is β_s < (1 − β_t/2)/3 and removes 41.2–41.3% of R. |
 | Growth rate of junction polymers, the size-resolved tail, the counts to 24 plaquettes, the truncated crossover and the group edges | `YangMills.Bhattacharjee.GrowthRate.mu_one_lt`, `YangMills.Bhattacharjee.GrowthRate.mu_sharp_lt`, `YangMills.Bhattacharjee.GrowthRate.mu_sharp_lt_inv_t`, `YangMills.Bhattacharjee.GrowthRate.mu_sharp_t_bounds`, `YangMills.Bhattacharjee.GrowthRate.four_C_sharp_lt`, `YangMills.Bhattacharjee.GrowthRate.ratio_y`, `YangMills.Bhattacharjee.GrowthRate.ratio_pow_24_lt`, `YangMills.Bhattacharjee.GrowthRate.tail_factor_lt`, `YangMills.Bhattacharjee.GrowthRate.tail_gain`, `YangMills.Bhattacharjee.GrowthRate.counts_24`, `YangMills.Bhattacharjee.GrowthRate.tail_fits_at`, `YangMills.Bhattacharjee.GrowthRate.tail_fails_at`, `YangMills.Bhattacharjee.GrowthRate.rate_needed`, `YangMills.Bhattacharjee.GrowthRate.sum_at_43`, `YangMills.Bhattacharjee.GrowthRate.sum_at_425`, `YangMills.Bhattacharjee.GrowthRate.crossover_nine`, `YangMills.Bhattacharjee.GrowthRate.crossover_nine_half`, `YangMills.Bhattacharjee.GrowthRate.crossover_eight_fails`, `YangMills.Bhattacharjee.GrowthRate.su3_edge`, `YangMills.Bhattacharjee.GrowthRate.sp2_edge`, `YangMills.Bhattacharjee.GrowthRate.xi_bound` | the rates 50000/8531 < 5.8610 and 1000000/177187 < 5.6438, μ♯t ∈ (0.95676, 0.95678) at 2/3, the tail factor below 0.0837 at N = 24, 2273376 + 9741104 = 12014480, the rate 4.5656 needed at 2/3, (3/32)(32/63)⁹ < 1/4097, 18/0.54515 < 33.02, 24/0.55243 < 43.45 |
+| Bhattacharjee's finite blow-up, the single-sheet Zeno ladder and the every-sheet ladders up to 11/20, 223/400 and 14/25 | `YangMills.Bhattacharjee.ZenoLadder.mu_diamond_lt`, `YangMills.Bhattacharjee.ZenoLadder.mu_diamond_gt`, `YangMills.Bhattacharjee.ZenoLadder.mu_diamond_lt_mu_sharp`, `YangMills.Bhattacharjee.ZenoLadder.three_lt_mu_diamond_pow_four`, `YangMills.Bhattacharjee.ZenoLadder.C_diamond_lt`, `YangMills.Bhattacharjee.ZenoLadder.four_C_diamond_lt`, `YangMills.Bhattacharjee.ZenoLadder.intermediate_rates`, `YangMills.Bhattacharjee.ZenoLadder.rho_diamond_two_thirds`, `YangMills.Bhattacharjee.ZenoLadder.rho_diamond_lt_rho`, `YangMills.Bhattacharjee.ZenoLadder.B_diamond_value`, `YangMills.Bhattacharjee.ZenoLadder.B_diamond_two_thirds`, `YangMills.Bhattacharjee.ZenoLadder.B_sharp_two_thirds`, `YangMills.Bhattacharjee.ZenoLadder.chain_series`, `YangMills.Bhattacharjee.ZenoLadder.ladder_summable`, `YangMills.Bhattacharjee.ZenoLadder.ladder_tsum_tail`, `YangMills.Bhattacharjee.ZenoLadder.rungs_summable`, `YangMills.Bhattacharjee.ZenoLadder.rungs_tail_le`, `YangMills.Bhattacharjee.ZenoLadder.rungs_total_le`, `YangMills.Bhattacharjee.ZenoLadder.rungs_halving`, `YangMills.Bhattacharjee.ZenoLadder.rungs_moments_summable`, `YangMills.Bhattacharjee.ZenoLadder.tail_le_of_bounds`, `YangMills.Bhattacharjee.ZenoLadder.max_ratio_le`, `YangMills.Bhattacharjee.ZenoLadder.inv_y1_11_20`, `YangMills.Bhattacharjee.ZenoLadder.four_C_11_20`, `YangMills.Bhattacharjee.ZenoLadder.ratio_11_20`, `YangMills.Bhattacharjee.ZenoLadder.tail_const_11_20`, `YangMills.Bhattacharjee.ZenoLadder.tail_beta0_11_20`, `YangMills.Bhattacharjee.ZenoLadder.improvement_11_20`, `YangMills.Bhattacharjee.ZenoLadder.inv_y1_223_400`, `YangMills.Bhattacharjee.ZenoLadder.four_C_223_400`, `YangMills.Bhattacharjee.ZenoLadder.ratio_223_400`, `YangMills.Bhattacharjee.ZenoLadder.ratio_223_400_fine`, `YangMills.Bhattacharjee.ZenoLadder.tail_const_223_400`, `YangMills.Bhattacharjee.ZenoLadder.tail_beta0_223_400`, `YangMills.Bhattacharjee.ZenoLadder.improvement_223_400`, `YangMills.Bhattacharjee.ZenoLadder.ratio_improves_223_400`, `YangMills.Bhattacharjee.ZenoLadder.inv_y1_14_25`, `YangMills.Bhattacharjee.ZenoLadder.rates_decrease`, `YangMills.Bhattacharjee.ZenoLadder.four_C_14_25`, `YangMills.Bhattacharjee.ZenoLadder.ratio_14_25`, `YangMills.Bhattacharjee.ZenoLadder.tail_const_14_25`, `YangMills.Bhattacharjee.ZenoLadder.tail_beta0_14_25`, `YangMills.Bhattacharjee.ZenoLadder.improvement_14_25`, `YangMills.Bhattacharjee.ZenoLadder.ratio_improves_14_25`, `YangMills.Bhattacharjee.ZenoLadder.every_sheet_14_25` | μ_◇ = 1000000/189753 ∈ (5.27, 5.2701), 4C_◇ < 0.68284, μ_◇t(2/3) ∈ (0.89340, 0.89341), the bound 5.7233 at 2/3 (32.70 with μ♯); Σ_{n≥N} 4CR^n = 4CR^N/(1 − R), tails, halving rung and moments of the rungs; 1/y₁ < 7.10909, 7.01583, 6.98529, 4C < 3.3606, 3.6906, 3.6132 and R < 0.999996, 0.999996, 0.999995 at 11/20, 223/400, 14/25; tails below 25 · 0.86432^N, 26 · 0.85299^N, 24 · 0.84927^N at 0.47387 |
 
 ## Scope
 
@@ -564,6 +595,8 @@ YangMills/
     Transfer.lean           Bhattacharjee's tilted-marginal leakage bound: 2γ < 1, the transfer rows
     Electric.lean           Bhattacharjee's electric level cutoff: no closed loop of 2 or 3 links
     LayerSums.lean          Bhattacharjee's layer sums: decay rate, cube certificates, contraction region
+    GrowthRate.lean         growth rate of junction polymers, the size-resolved tail, counts to 24 plaquettes
+    ZenoLadder.lean         Bhattacharjee's finite blow-up and Zeno ladders: 5.2701, the geometric ladder, 11/20, 223/400, 14/25
   StrongCoupling/
     Thresholds.lean         Dobrushin threshold at the sharp quarter
     ZonalBound.lean         zonal half of the sharp quarter
@@ -607,7 +640,7 @@ the research workspace of Deep Bhattacharjee, and its construction engine
 @misc{Bhattacharjee2026YangMills,
   author       = {Bhattacharjee, Deep and Bhattacharya, Ushashi and Lockwood, James Montgomery
                   and Romanov, Tristan and Sessford, Ikailo John and Singha Roy, Sanjeevan},
-  title        = {Proof of the {Yang--Mills} Mass-Gap with Asymptotic Blow-up},
+  title        = {Proof of the {Yang--Mills} Mass Gap with Finite Blow-up},
   year         = {2026},
   note         = {Preprint},
   url          = {https://github.com/anaxia-research/4Y-M}
