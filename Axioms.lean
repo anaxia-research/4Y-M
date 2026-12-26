@@ -817,3 +817,11 @@ elab "#audit_yang_mills" : command => do
 #print axioms YangMills.Bhattacharjee.ZenoLadder.improvement_14_25
 #print axioms YangMills.Bhattacharjee.ZenoLadder.ratio_improves_14_25
 #print axioms YangMills.Bhattacharjee.ZenoLadder.every_sheet_14_25
+#print axioms YangMills.Bhattacharjee.ZenoLadder.mu_spade_lt
+#print axioms YangMills.Bhattacharjee.ZenoLadder.mu_spade_gt
+#print axioms YangMills.Bhattacharjee.ZenoLadder.mu_spade_lt_mu_diamond
+#print axioms YangMills.Bhattacharjee.ZenoLadder.three_lt_mu_spade_pow_four
+#print axioms YangMills.Bhattacharjee.ZenoLadder.C_spade_lt
+#print axioms YangMills.Bhattacharjee.ZenoLadder.four_C_spade_lt
+#print axioms YangMills.Bhattacharjee.ZenoLadder.rho_spade_two_thirds
+#print axioms YangMills.Bhattacharjee.ZenoLadder.B_spade_value

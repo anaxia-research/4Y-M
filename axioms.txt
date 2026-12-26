@@ -1,4 +1,4 @@
-3149 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+3157 theorems in the YangMills namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'YangMills.nogo_no_gapped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.limit_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.holleyStroock_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -779,3 +779,11 @@
 'YangMills.Bhattacharjee.ZenoLadder.improvement_14_25' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.Bhattacharjee.ZenoLadder.ratio_improves_14_25' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.Bhattacharjee.ZenoLadder.every_sheet_14_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bhattacharjee.ZenoLadder.mu_spade_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bhattacharjee.ZenoLadder.mu_spade_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bhattacharjee.ZenoLadder.mu_spade_lt_mu_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bhattacharjee.ZenoLadder.three_lt_mu_spade_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bhattacharjee.ZenoLadder.C_spade_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bhattacharjee.ZenoLadder.four_C_spade_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bhattacharjee.ZenoLadder.rho_spade_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Bhattacharjee.ZenoLadder.B_spade_value' depends on axioms: [propext, Classical.choice, Quot.sound]
