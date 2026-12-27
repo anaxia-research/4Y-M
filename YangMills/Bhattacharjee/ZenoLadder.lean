@@ -51,6 +51,16 @@ They enter here only as hypotheses on real numbers.
   `μ_♠ = 1000000/190839 ∈ (5.24, 5.2401)` (`mu_spade_lt`, `mu_spade_gt`), below `μ_◇`
   (`mu_spade_lt_mu_diamond`), with `3 < μ_♠⁴`, `C_♠ ≤ 5917123/40000000 < 0.14793` and
   `4 C_♠ < 0.59172`; `μ_♠ t ∈ (0.88832, 0.88833)` at `2/3` and the series bound `4.7071` there.
+* **The base of a site, the exact head and the tail from 28 plaquettes** (Theorems 30.187, 30.193,
+  30.198, 30.201, 30.214, Proposition 30.209, Corollary 30.215, Lemma 30.217): the rate
+  `μ_♣ = 1000000/192864 ∈ (5.185, 5.1851)` (`mu_club_lt`, `mu_club_gt`), below `μ_♠`
+  (`mu_club_lt_mu_spade`), with `C_♣ < 0.18338` and `μ_♣ t ∈ (0.87899, 0.87900)` at `2/3`
+  (`C_club_lt`, `rho_club_two_thirds`); the head constants `0.08623`, `5423/250000` at `5.2801`,
+  `8993/10⁶` at `5.43476` and `97/8000` at `5.36948` (`C_heart_lt`, `mu_star_C_star`,
+  `four_C_star_lt`, `mu_maltese_lt`, `mu_lozenge_lt`), the product comparison `1.2059`
+  (`star_maltese_product`), the surfaces with `26` plaquettes (`surfaces_26`), the reduced
+  constants `C − Σ_{n ≤ 26} D_n y^n` (`countedPart`, `C_red_lozenge_gt`, `C_red_maltese_gt`) and the
+  root bound at a smaller activity, `Σ N_n s^n ≤ C (s/y)^K` (`series_le_root`).
 -/
 
 namespace YangMills.Bhattacharjee.ZenoLadder
@@ -418,5 +428,99 @@ theorem rho_spade_two_thirds (t : ℝ) (h1 : 1 / 5.898764 ≤ t) (h2 : t ≤ 1 /
 single-sheet series at `2/3`. -/
 theorem B_spade_value : (4 * (5917123 / 40000000) * 0.88833 / 0.11167 : ℚ) < 4.7071 := by
   norm_num
+
+/-! ### 7. The base of a site, the exact head and the tail from 28 plaquettes -/
+
+/-- Theorem 30.187: `μ_♣ = 1000000/192864 < 5.1851`. -/
+theorem mu_club_lt : (1000000 / 192864 : ℚ) < 5.1851 := by norm_num
+
+/-- The rate `μ_♣` exceeds `5.185`, so the four decimals of `5.1851` are needed. -/
+theorem mu_club_gt : (5.185 : ℚ) < 1000000 / 192864 := by norm_num
+
+/-- The rate of the label rules by the base of a site lies below the rate `μ_♠` of Theorem 30.178. -/
+theorem mu_club_lt_mu_spade : (1000000 / 192864 : ℚ) < 1000000 / 190839 := by norm_num
+
+/-- Theorem 30.187: the exact upper bound `2292177/12500000` of `C_♣` is below `0.18338`. -/
+theorem C_club_lt : (2292177 / 12500000 : ℚ) < 0.18338 := by norm_num
+
+/-- Corollary 30.188: for `1/5.898764 ≤ t ≤ 1/5.898763` the ratio `μ_♣ t` lies in
+`(0.87899, 0.87900)`. -/
+theorem rho_club_two_thirds (t : ℝ) (h1 : 1 / 5.898764 ≤ t) (h2 : t ≤ 1 / 5.898763) :
+    0.87899 < (1000000 / 192864 : ℝ) * t ∧ (1000000 / 192864 : ℝ) * t < 0.87900 := by
+  constructor
+  · calc (0.87899 : ℝ) < 1000000 / 192864 * (1 / 5.898764) := by norm_num
+      _ ≤ 1000000 / 192864 * t := by gcongr
+  · calc (1000000 / 192864 : ℝ) * t ≤ 1000000 / 192864 * (1 / 5.898763) := by gcongr
+      _ < 0.87900 := by norm_num
+
+/-- Theorem 30.193: the head constant `43111/500000` is below `0.08623`. -/
+theorem C_heart_lt : (43111 / 500000 : ℚ) < 0.08623 := by norm_num
+
+/-- Theorem 30.198: `μ_★ = 1000000/189393 < 5.2801` and `C_★ = 5423/250000 < 0.021693`. -/
+theorem mu_star_C_star : (1000000 / 189393 : ℚ) < 5.2801 ∧ (5423 / 250000 : ℚ) < 0.021693 := by
+  norm_num
+
+/-- Theorem 30.198(iii): `4 C_★ < 0.08677` whenever `C_★ ≤ 5423/250000`. -/
+theorem four_C_star_lt (C : ℝ) (h : C ≤ 5423 / 250000) : 4 * C < 0.08677 := by linarith
+
+/-- Theorem 30.201: `μ_✠ = 1000000/184001 < 5.43476`, and `4 C_✠ = 0.035972`. -/
+theorem mu_maltese_lt : (1000000 / 184001 : ℚ) < 5.43476 ∧ 4 * (8993 / 1000000 : ℚ) = 0.035972 := by
+  norm_num
+
+/-- Remark 30.203: the product `C μ^24` of the pair of Theorem 30.198 exceeds that of the pair of
+Theorem 30.201 by a factor larger than `1.2059`. -/
+theorem star_maltese_product :
+    (1.2059 : ℚ) * ((8993 / 1000000) * (1000000 / 184001) ^ 24) <
+      (5423 / 250000) * (1000000 / 189393) ^ 24 := by
+  norm_num
+
+/-- Theorem 30.214: `μ_♦ = 500000/93119 < 5.36948`. -/
+theorem mu_lozenge_lt : (500000 / 93119 : ℚ) < 5.36948 := by norm_num
+
+/-- Proposition 30.209: the polymers with `26` plaquettes that are surfaces, `D_26 − D^ns_26`, number
+`13722540`. -/
+theorem surfaces_26 : (295728524 : ℤ) - 282005984 = 13722540 := by norm_num
+
+/-- The counted part `Σ_{n ≤ 26} D_n y^n` of the root sum at `y`, with the exact values `D_n` of
+Propositions 30.88 and 30.209. -/
+def countedPart (y : ℚ) : ℚ :=
+  4 * y ^ 6 + 60 * y ^ 10 + 560 * y ^ 12 + 1092 * y ^ 14 + 21160 * y ^ 16 + 126996 * y ^ 18 +
+    659200 * y ^ 20 + 6922256 * y ^ 22 + 41238368 * y ^ 24 + 295728524 * y ^ 26
+
+/-- Corollary 30.215: for the pair of Theorem 30.214, `C_red = C − Σ_{n ≤ 26} D_n y^n > 0.0119539`. -/
+theorem C_red_lozenge_gt : (0.0119539 : ℚ) < 97 / 8000 - countedPart (93119 / 500000) := by
+  unfold countedPart; norm_num
+
+/-- For the pair of Theorem 30.201, `C − Σ_{n ≤ 26} D_n y^n > 0.0088341`. -/
+theorem C_red_maltese_gt : (0.0088341 : ℚ) < 8993 / 1000000 - countedPart (184001 / 1000000) := by
+  unfold countedPart; norm_num
+
+/-- Lemma 30.217 (the root bound at a smaller activity): if `N_n ≥ 0` vanishes for `n < K` and
+`Σ N_n y^n ≤ C`, then for `0 ≤ s ≤ y` the series `Σ N_n s^n` converges and is at most `C (s/y)^K`. -/
+theorem series_le_root {N : ℕ → ℝ} {y s C : ℝ} (K : ℕ) (hN0 : ∀ n, 0 ≤ N n)
+    (hsmall : ∀ n, n < K → N n = 0) (hy : 0 < y) (hs0 : 0 ≤ s) (hsy : s ≤ y)
+    (hsum : Summable (fun n => N n * y ^ n)) (hC : ∑' n, N n * y ^ n ≤ C) :
+    Summable (fun n => N n * s ^ n) ∧ ∑' n, N n * s ^ n ≤ C * (s / y) ^ K := by
+  have hq0 : 0 ≤ s / y := div_nonneg hs0 hy.le
+  have hq1 : s / y ≤ 1 := (div_le_one hy).2 hsy
+  have key : ∀ n, N n * s ^ n ≤ (s / y) ^ K * (N n * y ^ n) := by
+    intro n
+    by_cases h : n < K
+    · simp [hsmall n h]
+    · have h : K ≤ n := not_lt.mp h
+      have hsn : s ^ n = (s / y) ^ n * y ^ n := by
+        rw [div_pow, div_mul_cancel₀]; exact pow_ne_zero _ hy.ne'
+      have hp : (s / y) ^ n ≤ (s / y) ^ K := pow_le_pow_of_le_one hq0 hq1 h
+      have hNy : 0 ≤ N n * y ^ n := mul_nonneg (hN0 n) (pow_nonneg hy.le n)
+      calc N n * s ^ n = (s / y) ^ n * (N n * y ^ n) := by rw [hsn]; ring
+        _ ≤ (s / y) ^ K * (N n * y ^ n) := mul_le_mul_of_nonneg_right hp hNy
+  have hnn : ∀ n, 0 ≤ N n * s ^ n := fun n => mul_nonneg (hN0 n) (pow_nonneg hs0 n)
+  have hs : Summable (fun n => N n * s ^ n) := Summable.of_nonneg_of_le hnn key (hsum.mul_left _)
+  refine ⟨hs, ?_⟩
+  calc ∑' n, N n * s ^ n ≤ ∑' n, (s / y) ^ K * (N n * y ^ n) :=
+        hs.tsum_le_tsum key (hsum.mul_left _)
+    _ = (s / y) ^ K * ∑' n, N n * y ^ n := tsum_mul_left
+    _ ≤ (s / y) ^ K * C := mul_le_mul_of_nonneg_left hC (pow_nonneg hq0 K)
+    _ = C * (s / y) ^ K := by ring
 
 end YangMills.Bhattacharjee.ZenoLadder
