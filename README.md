@@ -2,7 +2,7 @@
 
 Lean 4 and Mathlib formalization for the paper
 
-**Proof of a Closure Criterion for the Yang–Mills Mass Gap in Every Compact Simple Group**
+**The Yang–Mills Mass Gap in Every Compact Simple Group from One Finite-Torus Inequality**
 
 ## Authors
 
@@ -67,8 +67,8 @@ Lean 4 and Mathlib formalization for the paper
   [preprints.org/manuscript/202611.1282/v5](https://www.preprints.org/manuscript/202611.1282/v5).
   This repository accompanies it. Version 6 of the same record, *The Yang–Mills Mass
   Gap at One Physical Scale* (842 pages), was accepted on 25 December 2026. The tables
-  below follow version 7 of the paper (1102 pages), *Proof of a Closure Criterion for the
-  Yang–Mills Mass Gap in Every Compact Simple Group*, which states the main theorem with the
+  below follow version 7 of the paper (1102 pages), *The Yang–Mills Mass Gap in Every
+  Compact Simple Group from One Finite-Torus Inequality*, which states the main theorem with the
   inequality between the two tori as its input and adds the results marked *(version 7)*.
 - **Riemann hypothesis.** D. Bhattacharjee and U. Bhattacharya, *Proof of the
   Grand Riemann Hypothesis and the Conjectures That Follow*, Preprints
@@ -659,7 +659,7 @@ the research workspace of Deep Bhattacharjee, and its construction engine
 @misc{Bhattacharjee2026YangMills,
   author       = {Bhattacharjee, Deep and Bhattacharya, Ushashi and Lockwood, James Montgomery
                   and Romanov, Tristan and Sessford, Ikailo John and Singha Roy, Sanjeevan},
-  title        = {Proof of a Closure Criterion for the {Yang--Mills} Mass Gap in Every Compact Simple Group},
+  title        = {The {Yang--Mills} Mass Gap in Every Compact Simple Group from One Finite-Torus Inequality},
   year         = {2026},
   note         = {Preprint},
   url          = {https://github.com/anaxia-research/4Y-M}
