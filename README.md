@@ -2,7 +2,7 @@
 
 Lean 4 and Mathlib formalization for the paper
 
-**Proof of the Yang–Mills Mass Gap with Finite Blow-up**
+**Proof of a Closure Criterion for the Yang–Mills Mass Gap in Every Compact Simple Group**
 
 ## Authors
 
@@ -43,7 +43,10 @@ Lean 4 and Mathlib formalization for the paper
   move the Zeno point to 0.7626, the rate and root constant chosen together, the analytic start of the
   single-sheet tail at 26 and, after the exact count of the polymers with 26 plaquettes, at 28
   plaquettes, and their transfer to the enlarged class, which carries the ladder for every sheet
-  number to 14/25 = 0.56 (Subsections 30.21–30.38). He made all the computations and the formal proofs of the finite arithmetic in
+  number to 14/25 = 0.56 (Subsections 30.21–30.38), and **Bhattacharjee's K-deformed ladder**:
+  the passage from SU(2) to every compact simple group and its quotients at once by one ladder in
+  g₀²h^∨, as from GL(1) to GL(n), with one deformation function K_G whose logarithms are summed
+  along the orbit like the stamps of the sliding tube (Subsection R.8). He made all the computations and the formal proofs of the finite arithmetic in
   this repository.
 - **Ushashi Bhattacharya** read the manuscript and verified its arguments and references.
 - **James Montgomery Lockwood** proposed the six-dimensional lift, wrote formal proofs for the
@@ -64,9 +67,9 @@ Lean 4 and Mathlib formalization for the paper
   [preprints.org/manuscript/202611.1282/v5](https://www.preprints.org/manuscript/202611.1282/v5).
   This repository accompanies it. Version 6 of the same record, *The Yang–Mills Mass
   Gap at One Physical Scale* (842 pages), was accepted on 25 December 2026. The tables
-  below follow version 7 of the paper (1096 pages), *Proof of the Yang–Mills Mass Gap
-  with Finite Blow-up*, which keeps the main
-  theorem and adds the results marked *(version 7)*.
+  below follow version 7 of the paper (1102 pages), *Proof of a Closure Criterion for the
+  Yang–Mills Mass Gap in Every Compact Simple Group*, which states the main theorem with the
+  inequality between the two tori as its input and adds the results marked *(version 7)*.
 - **Riemann hypothesis.** D. Bhattacharjee and U. Bhattacharya, *Proof of the
   Grand Riemann Hypothesis and the Conjectures That Follow*, Preprints
   202606.1350, version 10 (posted 23 December 2026).
@@ -273,7 +276,13 @@ Pictures drawn by Deep Bhattacharjee and credited in the paper ("drawn after D. 
 | *(version 7)* The single-sheet tail from 26 and 28 plaquettes (Subsections 30.34–30.37, Theorems 30.201, 30.206, 30.212, 30.214, Proposition 30.209): root pairs (5.43476, 0.008993) and (5.36948, 0.012125); the exact count of the 77,390,560 closed even polymers with 26 plaquettes through a plaquette (13,722,540 surfaces); the tail starts at 28 plaquettes, and the lifted single-sheet family fits the room α/2 up to b = 0.660957 (quotient 1.2688 at 2/3) | proved in the paper (exhaustive enumeration, repeated, with a separate count of the surfaces; interval arithmetic); the arithmetic in Lean (`ZenoLadder.lean`) |
 | *(version 7)* Consequences (Subsection 30.38, Lemmas 30.217 and 30.219, Corollaries 30.218, 30.220 and 30.221, Proposition 30.223): the single-sheet series converges up to and at the Zeno point 0.7626 with Z ≤ 0.60074 there and Z(2/3) < 3.9497 · 10⁻³; single-sheet components through two plaquettes at ℓ^∞-distance D weigh at most 4Cρ^{4(D−1)}; closed even polymers with n plaquettes number at most 0.008993 · 5.43476ⁿ for n ≤ 30; the rooms of the reduction beyond 0.47387 grow to 1.660 · 10⁻² | proved in the paper |
 | *(version 7)* Consequences of the ladder (Subsection 30.24, Figure 47, Corollaries 30.137–30.139): tails below 37 · 0.90394^N at β_W = 0.47387 with all moments finite; radius of convergence 1/λ ∈ [1/5.6438, 3^{−1/4}] with a singular point on the positive axis and real-analyticity on (0, b_crit); at least 3^{k−1} lattice 2-spheres of 4k + 2 plaquettes through every plaquette, so the growth rate of closed single-sheet components lies in [3^{1/4}, 5.6438] | proved in the paper |
-| The closure conjecture beyond β_W = 0.43 on the base box T∗ (beyond 0.4507 on 2⁹T∗, beyond 0.47387 on every base box), in particular across the crossover | conjectured (Conjecture R.3) |
+| *(version 7)* Blow-up at infinite coupling and the total pressure (Subsections 13.8–13.9, Theorems 13.57, 13.59, 13.63 and 13.67): with an entry bound on one small box, the quotient T*(β)e^{−ℓ(β)} stays bounded exactly when there are no long necks, runs of doublings along which the pressure does not fall; both conditions together are one bound on the pressure summed over all doublings, which is the summability of the Ford–Roman constants of a dyadic mesh | proved in the paper; the finite algebra in Lean (`LevelBlowUp.lean`); the entry bound and the absence of necks are inputs at weak coupling |
+| *(version 7)* What a zero-free channel forces along the tuning (Subsection 20.25, Theorem 20.216, Corollary 20.217): the zero-free hypotheses Z* and (HZ) at a scale of the order of the tuning would give zero-free regions of unbounded size, so the main theorem takes the datum itself as its input | proved in the paper; the numbers in Lean (`LevelBlowUp.lean`) |
+| *(version 7)* Partial results on the closure conjecture (Subsections R.6–R.7, Propositions R.17, R.19, R.20 and R.24, Lemma R.22, Theorem R.23): the conjecture for 1/3 < β_W ≤ 0.4373 on the base box T∗ = 1012; a larger remainder still gives the gap; the category of matchings, whose remainders are subadditive; the least remainder in closed form | proved in the paper (exact arithmetic); the finite algebra in Lean (`LevelBlowUp.lean`) |
+| *(version 7)* The orbit bound on the base box (Corollary R.18): X(2024; b) < 7·10⁻⁵ up to 0.4384 and < 8·10⁻⁴ up to 0.4388, so the orbit bound (A) holds with T∗ = 1012 for 1/3 < β_W ≤ 0.4384 | proved in the paper (two implementations, exact arithmetic) |
+| *(version 7)* Bhattacharjee's K-deformed ladder (Subsection R.8, Theorem R.26): in a = 4/(g₀²h^∨) one ladder a ↦ r(a), with the same steps and the same remainders 10⁻⁷·2⁻ʲ, serves every compact simple group and its quotients; its closure condition holds for 72 ≤ g₀²h^∨ < 80 in every group at once and on every strong chart, and it implies the gap; it may be deformed by a function K_G with ∏ K_G(a_k) ≤ exp(2.39·10⁻³) along every orbit | proved in the paper; the constants and the telescoping in Lean (`LevelBlowUp.lean`); beyond the strong charts the bound on K_G is an input |
+| *(version 7)* The ladder and Bałaban's programme (Corollary R.27): under the bound on K_G the test scale satisfies T*(β_W) ≤ 9365 T e^{ℓ(β_W)} at every coupling; for SU(2) this is the global bound (G), which gives the crossover condition and with it the completion of Bałaban's programme (Theorem X.2) | implication proved in the paper; the arithmetic in Lean (`LevelBlowUp.lean`) |
+| The closure conjecture beyond β_W = 0.4373 on the base box T∗ (beyond 0.4507 on 2⁹T∗, beyond 0.47387 on every base box), in particular across the crossover | conjectured (Conjecture R.3) |
 
 [![Lean](https://github.com/anaxia-research/4Y-M/actions/workflows/lean.yml/badge.svg)](https://github.com/anaxia-research/4Y-M/actions/workflows/lean.yml)
 
@@ -298,6 +307,8 @@ enter the Lean statements only as assumptions on abstract functions.
 | Bhattacharjee's tilted-marginal leakage bound | every solution `y` of `(I − cA₇^{(a)})y = e_b` has `1ᵀy = (1 + c)/(1 − 4c − 6c²)`, for every adjacent pair (existence of the solution is not formalised), so `γ = c(1 + c)/(1 − 4c − 6c²)`; `2γ < 1` for `0 ≤ β_W ≤ 0.5615`, `2γ > 1` at `0.5616`, `13γ/4 > 1` at `0.4787`; the radius condition, its failure at `r − 1`, `BP(n, ϖ)` and the gap for the rows `0.4735`, `0.4787`, `1/2`, `0.55` of the transfer table (`Transfer.lean`); the leakage bound and the transfer theorem are in the paper |
 | Rows of the block Poincaré inequality up to `β_W = 0.4735` (with Bhattacharjee's tangent-map transport) | the four rows `(47/100, 1/25, 43)`, `(59/125, 1/50, 45)`, `(473/1000, 9/1000, 47)`, `(947/2000, 3/10⁴, 56)`: `13γ/4 < 1`, `M_r`, `S_r`, the radius condition and its failure at `r − 1`, `BP(90, 3.04·10⁻¹⁰)`, …, `BP(116, 8.28·10⁻¹³)` and the gaps (`Transfer.lean`); the row sums of the star condition are computed in the supplementary files |
 | Bhattacharjee's layer sums and the cube the window criterion needs | the decay parameter `r(β) = ((1-β) - √D)/(β/2)`, `D = (1-β)² - β²/4 = (1-3β/2)(1-β/2)`, is the smaller root of `β/4 x² - (1-β)x + β/4` and satisfies `0 < r(β) < 3β/2` on `(0, 2/3)`, with the Poisson normalisation `(β/4)(1/r - r) = √D`; a certificate turns rational bounds on `r` and `√D` into `ε* < 8/7` and `δ* ≤ c/2`, `c = 1/4160`, and certifies the cubes of time extent `17, 18, 23, 33, 75, 126, 463` at `b = 0.47388, 0.5, 0.55, 0.6, 0.65, 0.66, 0.666`, while time extent `16` fails at `0.47388`; the temporal-gauge contraction `α = β_t/2 + 3β_s < 1` gives `X = 2(1-3β_s)/β_t ≥ 1/α`, and the areas of `R` and `R'` are `19613262739/180000000000` and `69124950553/1080000000000`, so the contraction removes 41.2–41.3% of `R` (Theorem V.13, Corollary V.17) (`LayerSums.lean`); the influence-matrix estimates and the vortex bound itself are in the paper |
+| Bhattacharjee's K-deformed ladder | the constants that do not depend on the group: ε(1/18) = 2/15 with 28/ε = 210 and 8/ε = 60, the base pressure (32/63)^16/64 < 3.1·10⁻⁷, the condition (32/63)^(32·2ʲ)/64 < 10⁻⁷·2⁻ʲ on a strong chart, the scale function; the telescoping with remainders, Σ log K ≤ 2.39·10⁻³ ⇒ X < 2.4·10⁻³ and the same condition as a product; one constant K > 1 repeated passes every bound; T* ≤ 9365 T e^Λ (`LevelBlowUp.lean`); the bound on K_G beyond the strong charts is an assumption |
+| The category of matchings and the exact remainder | morphisms compose and their remainders add; level matching is the case of the exponents 2m and m; the counting lower bound and the two trace bounds of Theorem R.23; an added block has trace at least the weight of the levels sent into it (`LevelBlowUp.lean`) |
 | Bhattacharjee's finite blow-up (reciprocal cancellation) and Bhattacharjee's Zeno ladders | the single-sheet rate `μ_◇ = 1000000/189753 ∈ (5.27, 5.2701)`, below `μ♯ = 1000000/177187`, with `3 < μ_◇⁴`, `C_◇ ≤ 5334587/31250000 < 0.17071` and `4C_◇ < 0.68284`; `μ_◇t ∈ (0.89340, 0.89341)` for `1/5.898764 ≤ t ≤ 1/5.898763`, `μ_◇t < μ♯t`, and `4C_◇ρ/(1 − ρ) < 5.7233` for `ρ < 0.89341` (against `4 · 0.36928 · 0.95677/0.04323 < 32.70` with `μ♯`); the intermediate rates `200000/35587 < 5.62004`, `1000000/178571 < 5.60002`, `1000000/179179 < 5.58102`; the chains of cubes `Σ_k 4·3^k t^(4k+6) = 4t⁶/(1 − 3t⁴)` for `3t⁴ < 1`; the geometric ladder `Σ_{n≥N} 4CR^n = 4CR^N/(1 − R)` for `0 ≤ R < 1`, so that rungs `0 ≤ a_n ≤ 4CR^n` are summable, with tail from `N` at most `4CR^N/(1 − R)`, sum at most `4C` when `R ≤ 1/2`, and every moment `Σ n^m a_n` finite; at the three points `11/20`, `223/400`, `14/25` of the every-sheet ladder, `1/y₁ < 7.10909, 7.01583, 6.98529`, `4C < 3.3606, 3.6906, 3.6132`, and `R = max(t/y₁, ρ(2)/y₂) < 0.999996, 0.999996, 0.999995` from rational enclosures of `t(b₁)` and `ρ_{b₁}(2)` (`t/y₁ < 0.9999954`, `ρ(2)/y₂ < 0.9999870` at `223/400`; `t/y₁ < 0.9999949`, `ρ(2)/y₂ < 0.9999547` at `14/25`); the tails below `25 · 0.86432^N`, `26 · 0.85299^N` and `24 · 0.84927^N` at `β_W = 0.47387`; the improvement factors `(269/2000)(10⁶/140665) ∈ (0.95617, 0.95618)`, `max(y₁/y₁′, y₂/y₂′) < 0.98689` and `< 0.99565` and, for pairs of sites, `μ_♠ = 1000000/190839 ∈ (5.24, 5.2401)` with `C_♠ ≤ 5917123/40000000 < 0.14793`, `μ_♠t ∈ (0.88832, 0.88833)` at `2/3` and the series bound `4.7071`; with the base of a site `μ_♣ = 1000000/192864 ∈ (5.185, 5.1851)`, `C_♣ < 0.18338`, `μ_♣t ∈ (0.87899, 0.87900)` at `2/3`; the head constants `0.08623`, `5423/250000` at `5.2801`, `8993/10⁶` at `5.43476` and `97/8000` at `5.36948`, the product comparison `1.2059`, the `13722540` surfaces with `26` plaquettes, the reduced constants `C − Σ_{n≤26} D_n y^n > 0.0119539, 0.0088341`, and the root bound `Σ N_n s^n ≤ C (s/y)^K` at a smaller activity (`ZenoLadder.lean`); the site inequalities, the first-site constants, the Bessel enclosures of `t(b)` and `ρ_b(2)`, the link factors from Finner's inequality and the telescoping lemmas are in the paper and enter only as hypotheses on real numbers |
 
 The rows of the transfer under 2γ < 1 from β_W = 0.4735 to 0.47385, the flux split of the closure theorem, the electric-flux budget and the corollaries are proved in the paper, not in Lean.
@@ -307,7 +318,7 @@ The rows of the transfer under 2γ < 1 from β_W = 0.4735 to 0.47385, the flux s
 [![Closure map of the paper](figures/closure_map_repo.png)](https://github.com/anaxia-research/4Y-M/blob/main/figures/closure_map_hires.png)
 
 The closure map draws every labelled result of the paper as a vertex and every reference from a
-statement or proof to another result as a branch, read off the LaTeX source: 1416 results, 4270 dependencies, 108 cited works and 44 closure points. The full
+statement or proof to another result as a branch, read off the LaTeX source: 1441 results, 4340 dependencies, 109 cited works and 48 closure points. The full
 image is 9600 × 12800 pixels:
 [closure_map_hires.png](https://github.com/anaxia-research/4Y-M/blob/main/figures/closure_map_hires.png)
 (about 40 MB; the link opens its page on GitHub). The image above is a 3000 × 4000 copy.
@@ -338,11 +349,11 @@ and threshold of the main theorems is proved here from its definition.
 
 | | |
 |---|---|
-| Modules | 107 |
-| Theorems and lemmas | 1858 |
-| Definitions | 475 |
+| Modules | 108 |
+| Theorems and lemmas | 1887 |
+| Definitions | 477 |
 | Lines | about 23,000 |
-| Theorems audited | 3172 (all declarations in the `YangMills` namespace, including auxiliary ones) |
+| Theorems audited | 3219 (all declarations in the `YangMills` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.33.0, Mathlib `v4.33.0` |
 
@@ -604,6 +615,7 @@ YangMills/
     LayerSums.lean          Bhattacharjee's layer sums: decay rate, cube certificates, contraction region
     GrowthRate.lean         growth rate of junction polymers, the size-resolved tail, counts to 24 plaquettes
     ZenoLadder.lean         Bhattacharjee's finite blow-up and Zeno ladders: 5.2701, the geometric ladder, 11/20, 223/400, 14/25
+    LevelBlowUp.lean        Bhattacharjee's K-deformed ladder, the category of matchings, the total pressure
   StrongCoupling/
     Thresholds.lean         Dobrushin threshold at the sharp quarter
     ZonalBound.lean         zonal half of the sharp quarter
