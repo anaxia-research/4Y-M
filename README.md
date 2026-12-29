@@ -72,6 +72,9 @@ Lean 4 and Mathlib formalization for the paper
   below follow the current version of the paper (1117 pages), with the same title, which states the main theorem with the
   inequality between the two tori as its input and adds the results marked *(version 7)*,
   *(accepted version)* and *(current version)*.
+  The current version is published on alphaXiv (29 December 2026):
+  [alphaxiv.org/abs/2612.proof-yang-mills-mass-gap-r4-two-finite-tori](https://www.alphaxiv.org/abs/2612.proof-yang-mills-mass-gap-r4-two-finite-tori),
+  doi:[10.83249/7ycr-3s71](https://doi.org/10.83249/7ycr-3s71).
 - **Riemann hypothesis.** D. Bhattacharjee and U. Bhattacharya, *Proof of the
   Grand Riemann Hypothesis and the Conjectures That Follow*, Preprints
   202606.1350, version 10 (posted 23 December 2026).
@@ -682,8 +685,9 @@ the research workspace of Deep Bhattacharjee, and its construction engine
                   and Romanov, Tristan and Sessford, Ikailo John and Singha Roy, Sanjeevan},
   title        = {Proof of the {Yang--Mills} Mass Gap on $\mathbb{R}^4$ from Two Finite Tori},
   year         = {2026},
-  note         = {Preprint},
-  url          = {https://github.com/anaxia-research/4Y-M}
+  publisher    = {alphaXiv},
+  doi          = {10.83249/7ycr-3s71},
+  url          = {https://www.alphaxiv.org/abs/2612.proof-yang-mills-mass-gap-r4-two-finite-tori}
 }
 ```
 
